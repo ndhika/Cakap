@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="965" viewBox="0 0 1380 965">
+<rect width="1380" height="965" fill="#FFFFFF"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F4E79"/>
+  </marker>
+  <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#666"/>
+  </marker>
+</defs>
+<style>text { font-family: Arial, Helvetica, sans-serif; }</style>
+<rect x="20" y="295" width="195" height="131" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="20" y="295" width="195" height="28" fill="#2F5597"/>
+<text x="117.5" y="313.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-01 Posyandu</text>
+<text x="28" y="338" font-size="12" font-weight="bold" font-style="normal" fill="#111">posyandu_id</text>
+<text x="208" y="338" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="28" y="357" font-size="12" font-weight="normal" font-style="normal" fill="#111">nama</text>
+<text x="28" y="376" font-size="12" font-weight="normal" font-style="normal" fill="#111">desa</text>
+<text x="28" y="395" font-size="12" font-weight="normal" font-style="normal" fill="#111">rw</text>
+<text x="28" y="414" font-size="12" font-weight="normal" font-style="italic" fill="#111">bidan_pembina_id</text>
+<text x="208" y="414" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<rect x="305" y="250" width="210" height="169" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="305" y="250" width="210" height="28" fill="#2F5597"/>
+<text x="410.0" y="268.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-02 Pengguna</text>
+<text x="313" y="293" font-size="12" font-weight="bold" font-style="normal" fill="#111">pengguna_id</text>
+<text x="508" y="293" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="313" y="312" font-size="12" font-weight="normal" font-style="normal" fill="#111">username</text>
+<text x="508" y="312" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">UQ</text>
+<text x="313" y="331" font-size="12" font-weight="normal" font-style="normal" fill="#111">password_hash</text>
+<text x="313" y="350" font-size="12" font-weight="normal" font-style="normal" fill="#111">nama</text>
+<text x="313" y="369" font-size="12" font-weight="normal" font-style="normal" fill="#111">peran</text>
+<text x="313" y="388" font-size="12" font-weight="normal" font-style="italic" fill="#111">posyandu_id</text>
+<text x="508" y="388" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="313" y="407" font-size="12" font-weight="normal" font-style="normal" fill="#111">aktif</text>
+<rect x="20" y="620" width="205" height="207" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="20" y="620" width="205" height="28" fill="#2F5597"/>
+<text x="122.5" y="638.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-03 Wali</text>
+<text x="28" y="663" font-size="12" font-weight="bold" font-style="normal" fill="#111">wali_id (UUID)</text>
+<text x="218" y="663" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="28" y="682" font-size="12" font-weight="normal" font-style="normal" fill="#111">nama</text>
+<text x="28" y="701" font-size="12" font-weight="normal" font-style="normal" fill="#111">telepon</text>
+<text x="218" y="701" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">UQ</text>
+<text x="28" y="720" font-size="12" font-weight="normal" font-style="normal" fill="#111">nik_terenkripsi</text>
+<text x="28" y="739" font-size="12" font-weight="normal" font-style="normal" fill="#111">hubungan</text>
+<text x="28" y="758" font-size="12" font-weight="normal" font-style="normal" fill="#111">otp_hash</text>
+<text x="28" y="777" font-size="12" font-weight="normal" font-style="normal" fill="#111">otp_kadaluarsa</text>
+<text x="28" y="796" font-size="12" font-weight="normal" font-style="normal" fill="#111">otp_percobaan</text>
+<text x="28" y="815" font-size="12" font-weight="normal" font-style="normal" fill="#111">otp_diminta_pada</text>
+<rect x="305" y="585" width="210" height="188" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="305" y="585" width="210" height="28" fill="#2F5597"/>
+<text x="410.0" y="603.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-04 Balita</text>
+<text x="313" y="628" font-size="12" font-weight="bold" font-style="normal" fill="#111">balita_id (UUID)</text>
+<text x="508" y="628" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="313" y="647" font-size="12" font-weight="normal" font-style="normal" fill="#111">nama</text>
+<text x="313" y="666" font-size="12" font-weight="normal" font-style="normal" fill="#111">tanggal_lahir</text>
+<text x="313" y="685" font-size="12" font-weight="normal" font-style="normal" fill="#111">jenis_kelamin</text>
+<text x="313" y="704" font-size="12" font-weight="normal" font-style="italic" fill="#111">posyandu_id</text>
+<text x="508" y="704" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="313" y="723" font-size="12" font-weight="normal" font-style="italic" fill="#111">wali_id</text>
+<text x="508" y="723" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="313" y="742" font-size="12" font-weight="normal" font-style="normal" fill="#111">punya_kms</text>
+<text x="313" y="761" font-size="12" font-weight="normal" font-style="normal" fill="#111">dibuat_pada</text>
+<rect x="600" y="725" width="215" height="150" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="600" y="725" width="215" height="28" fill="#2F5597"/>
+<text x="707.5" y="743.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-05 PersetujuanWali</text>
+<text x="608" y="768" font-size="12" font-weight="bold" font-style="normal" fill="#111">persetujuan_id</text>
+<text x="808" y="768" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="608" y="787" font-size="12" font-weight="normal" font-style="italic" fill="#111">balita_id</text>
+<text x="808" y="787" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="608" y="806" font-size="12" font-weight="normal" font-style="italic" fill="#111">wali_id</text>
+<text x="808" y="806" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="608" y="825" font-size="12" font-weight="normal" font-style="normal" fill="#111">versi_teks</text>
+<text x="608" y="844" font-size="12" font-weight="normal" font-style="normal" fill="#111">disetujui_pada</text>
+<text x="608" y="863" font-size="12" font-weight="normal" font-style="italic" fill="#111">dicatat_oleh</text>
+<text x="808" y="863" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<rect x="600" y="395" width="220" height="226" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="600" y="395" width="220" height="28" fill="#2F5597"/>
+<text x="710.0" y="413.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-06 Penimbangan</text>
+<text x="608" y="438" font-size="12" font-weight="bold" font-style="normal" fill="#111">penimbangan_id</text>
+<text x="813" y="438" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="608" y="457" font-size="12" font-weight="normal" font-style="italic" fill="#111">balita_id</text>
+<text x="813" y="457" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="608" y="476" font-size="12" font-weight="normal" font-style="normal" fill="#111">tanggal_timbang</text>
+<text x="608" y="495" font-size="12" font-weight="normal" font-style="normal" fill="#111">berat_kg</text>
+<text x="608" y="514" font-size="12" font-weight="normal" font-style="normal" fill="#111">tinggi_cm</text>
+<text x="608" y="533" font-size="12" font-weight="normal" font-style="normal" fill="#111">posisi_ukur</text>
+<text x="608" y="552" font-size="12" font-weight="normal" font-style="normal" fill="#111">umur_bulan</text>
+<text x="608" y="571" font-size="12" font-weight="normal" font-style="italic" fill="#111">dicatat_oleh</text>
+<text x="813" y="571" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="608" y="590" font-size="12" font-weight="normal" font-style="normal" fill="#111">dibuat_pada</text>
+<text x="608" y="609" font-size="12" font-weight="normal" font-style="normal" fill="#111">diterima_server_pada</text>
+<rect x="925" y="32" width="225" height="283" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="925" y="32" width="225" height="28" fill="#2F5597"/>
+<text x="1037.5" y="50.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-07 StatusGizi</text>
+<text x="933" y="75" font-size="12" font-weight="bold" font-style="italic" fill="#111">penimbangan_id</text>
+<text x="1143" y="75" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK,FK</text>
+<text x="933" y="94" font-size="12" font-weight="normal" font-style="normal" fill="#111">z_bbu</text>
+<text x="933" y="113" font-size="12" font-weight="normal" font-style="normal" fill="#111">z_tbu</text>
+<text x="933" y="132" font-size="12" font-weight="normal" font-style="normal" fill="#111">z_bbtb</text>
+<text x="933" y="151" font-size="12" font-weight="normal" font-style="normal" fill="#111">kategori_bbu</text>
+<text x="933" y="170" font-size="12" font-weight="normal" font-style="normal" fill="#111">kategori_tbu</text>
+<text x="933" y="189" font-size="12" font-weight="normal" font-style="normal" fill="#111">kategori_bbtb</text>
+<text x="933" y="208" font-size="12" font-weight="normal" font-style="normal" fill="#111">naik_tidak</text>
+<text x="933" y="227" font-size="12" font-weight="normal" font-style="normal" fill="#111">dua_t</text>
+<text x="933" y="246" font-size="12" font-weight="normal" font-style="normal" fill="#111">bgm</text>
+<text x="933" y="265" font-size="12" font-weight="normal" font-style="normal" fill="#111">perlu_rujukan</text>
+<text x="933" y="284" font-size="12" font-weight="normal" font-style="normal" fill="#111">alasan_rujukan</text>
+<text x="933" y="303" font-size="12" font-weight="normal" font-style="normal" fill="#111">versi_standar</text>
+<rect x="925" y="430" width="225" height="283" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="925" y="430" width="225" height="28" fill="#2F5597"/>
+<text x="1037.5" y="448.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-08 Rujukan</text>
+<text x="933" y="473" font-size="12" font-weight="bold" font-style="normal" fill="#111">rujukan_id</text>
+<text x="1143" y="473" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="933" y="492" font-size="12" font-weight="normal" font-style="normal" fill="#111">kode_tiket</text>
+<text x="1143" y="492" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">UQ</text>
+<text x="933" y="511" font-size="12" font-weight="normal" font-style="italic" fill="#111">balita_id</text>
+<text x="1143" y="511" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="933" y="530" font-size="12" font-weight="normal" font-style="italic" fill="#111">penimbangan_id</text>
+<text x="1143" y="530" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK,UQ</text>
+<text x="933" y="549" font-size="12" font-weight="normal" font-style="normal" fill="#111">alasan</text>
+<text x="933" y="568" font-size="12" font-weight="normal" font-style="normal" fill="#111">status</text>
+<text x="933" y="587" font-size="12" font-weight="normal" font-style="normal" fill="#111">status_kirim</text>
+<text x="933" y="606" font-size="12" font-weight="normal" font-style="normal" fill="#111">dikirim_pada</text>
+<text x="933" y="625" font-size="12" font-weight="normal" font-style="italic" fill="#111">diterbitkan_oleh</text>
+<text x="1143" y="625" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="933" y="644" font-size="12" font-weight="normal" font-style="normal" fill="#111">diterbitkan_pada</text>
+<text x="933" y="663" font-size="12" font-weight="normal" font-style="normal" fill="#111">diterima_server_pada</text>
+<text x="933" y="682" font-size="12" font-weight="normal" font-style="normal" fill="#111">diterima_pada</text>
+<text x="933" y="701" font-size="12" font-weight="normal" font-style="normal" fill="#111">selesai_pada</text>
+<rect x="1185" y="235" width="180" height="150" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="1185" y="235" width="180" height="28" fill="#2F5597"/>
+<text x="1275.0" y="253.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-09 TindakLanjut</text>
+<text x="1193" y="278" font-size="12" font-weight="bold" font-style="normal" fill="#111">tindak_lanjut_id</text>
+<text x="1358" y="278" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="1193" y="297" font-size="12" font-weight="normal" font-style="italic" fill="#111">rujukan_id</text>
+<text x="1358" y="297" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="1193" y="316" font-size="12" font-weight="normal" font-style="italic" fill="#111">dicatat_oleh</text>
+<text x="1358" y="316" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="1193" y="335" font-size="12" font-weight="normal" font-style="normal" fill="#111">catatan</text>
+<text x="1193" y="354" font-size="12" font-weight="normal" font-style="normal" fill="#111">status_baru</text>
+<text x="1193" y="373" font-size="12" font-weight="normal" font-style="normal" fill="#111">dicatat_pada</text>
+<rect x="545" y="25" width="230" height="188" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="545" y="25" width="230" height="28" fill="#2F5597"/>
+<text x="660.0" y="43.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-10 StandarAntropometri</text>
+<text x="553" y="68" font-size="12" font-weight="bold" font-style="normal" fill="#111">standar_id</text>
+<text x="768" y="68" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="553" y="87" font-size="12" font-weight="normal" font-style="normal" fill="#111">indeks</text>
+<text x="553" y="106" font-size="12" font-weight="normal" font-style="normal" fill="#111">jenis_kelamin</text>
+<text x="553" y="125" font-size="12" font-weight="normal" font-style="normal" fill="#111">nilai_acuan</text>
+<text x="553" y="144" font-size="12" font-weight="normal" font-style="normal" fill="#111">sd_min3 .. sd_plus3</text>
+<text x="553" y="163" font-size="12" font-weight="normal" font-style="normal" fill="#111">median</text>
+<text x="553" y="182" font-size="12" font-weight="normal" font-style="normal" fill="#111">kbm_gram</text>
+<text x="553" y="201" font-size="12" font-weight="normal" font-style="normal" fill="#111">versi</text>
+<rect x="20" y="25" width="205" height="169" fill="#FFFFFF" stroke="#2F5597" stroke-width="1.8"/>
+<rect x="20" y="25" width="205" height="28" fill="#2F5597"/>
+<text x="122.5" y="43.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#FFF">E-11 JejakAudit</text>
+<text x="28" y="68" font-size="12" font-weight="bold" font-style="normal" fill="#111">audit_id</text>
+<text x="218" y="68" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">PK</text>
+<text x="28" y="87" font-size="12" font-weight="normal" font-style="italic" fill="#111">pengguna_id</text>
+<text x="218" y="87" text-anchor="end" font-size="11" font-weight="bold" fill="#2F5597">FK</text>
+<text x="28" y="106" font-size="12" font-weight="normal" font-style="normal" fill="#111">jenis_aksi</text>
+<text x="28" y="125" font-size="12" font-weight="normal" font-style="normal" fill="#111">jenis_objek</text>
+<text x="28" y="144" font-size="12" font-weight="normal" font-style="normal" fill="#111">objek_id</text>
+<text x="28" y="163" font-size="12" font-weight="normal" font-style="normal" fill="#111">detail</text>
+<text x="28" y="182" font-size="12" font-weight="normal" font-style="normal" fill="#111">waktu</text>
+<polyline points="215.0,325.0 305.0,325.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="222.0" y1="330.0" x2="222.0" y2="320.0" stroke="#222" stroke-width="1.6"/>
+<line x1="227.0" y1="330.0" x2="227.0" y2="320.0" stroke="#222" stroke-width="1.6"/>
+<line x1="294.0" y1="325.0" x2="305.0" y2="319.0" stroke="#222" stroke-width="1.6"/>
+<line x1="294.0" y1="325.0" x2="305.0" y2="331.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="289.0" cy="325.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="224.0" y="307.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="240.0" y="318.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="264.0" y="307.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="280.0" y="318.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="305.0,372.0 215.0,372.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="298.0" y1="367.0" x2="298.0" y2="377.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="291.0" cy="372.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<line x1="226.0" y1="372.0" x2="215.0" y2="378.0" stroke="#222" stroke-width="1.6"/>
+<line x1="226.0" y1="372.0" x2="215.0" y2="366.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="231.0" cy="372.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="264.0" y="354.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="280.0" y="365.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..1</text>
+<rect x="224.0" y="354.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="240.0" y="365.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="118.0,426.0 118.0,555.0 345.0,555.0 345.0,585.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="113.0" y1="433.0" x2="123.0" y2="433.0" stroke="#222" stroke-width="1.6"/>
+<line x1="113.0" y1="438.0" x2="123.0" y2="438.0" stroke="#222" stroke-width="1.6"/>
+<line x1="345.0" y1="574.0" x2="351.0" y2="585.0" stroke="#222" stroke-width="1.6"/>
+<line x1="345.0" y1="574.0" x2="339.0" y2="585.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="345.0" cy="569.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="102.0" y="433.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="118.0" y="444.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="329.0" y="542.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="345.0" y="553.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="225.0,680.0 305.0,680.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="232.0" y1="685.0" x2="232.0" y2="675.0" stroke="#222" stroke-width="1.6"/>
+<line x1="237.0" y1="685.0" x2="237.0" y2="675.0" stroke="#222" stroke-width="1.6"/>
+<line x1="294.0" y1="680.0" x2="305.0" y2="674.0" stroke="#222" stroke-width="1.6"/>
+<line x1="294.0" y1="680.0" x2="305.0" y2="686.0" stroke="#222" stroke-width="1.6"/>
+<line x1="291.0" y1="675.0" x2="291.0" y2="685.0" stroke="#222" stroke-width="1.6"/>
+<rect x="234.0" y="662.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="250.0" y="673.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="264.0" y="662.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="280.0" y="673.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1..N</text>
+<polyline points="515.0,765.0 600.0,765.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="770.0" x2="522.0" y2="760.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="770.0" x2="527.0" y2="760.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="765.0" x2="600.0" y2="759.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="765.0" x2="600.0" y2="771.0" stroke="#222" stroke-width="1.6"/>
+<line x1="586.0" y1="760.0" x2="586.0" y2="770.0" stroke="#222" stroke-width="1.6"/>
+<rect x="524.0" y="747.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="758.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="559.0" y="747.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="575.0" y="758.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1..N</text>
+<polyline points="122.0,827.0 122.0,902.0 705.0,902.0 705.0,875.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="117.0" y1="834.0" x2="127.0" y2="834.0" stroke="#222" stroke-width="1.6"/>
+<line x1="117.0" y1="839.0" x2="127.0" y2="839.0" stroke="#222" stroke-width="1.6"/>
+<line x1="705.0" y1="886.0" x2="699.0" y2="875.0" stroke="#222" stroke-width="1.6"/>
+<line x1="705.0" y1="886.0" x2="711.0" y2="875.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="705.0" cy="891.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="106.0" y="834.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="122.0" y="845.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="689.0" y="882.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="705.0" y="893.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="515.0,395.0 560.0,395.0 560.0,738.0 600.0,738.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="400.0" x2="522.0" y2="390.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="400.0" x2="527.0" y2="390.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="738.0" x2="600.0" y2="732.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="738.0" x2="600.0" y2="744.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="584.0" cy="738.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="524.0" y="377.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="388.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="559.0" y="720.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="575.0" y="731.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="515.0,620.0 578.0,620.0 578.0,530.0 600.0,530.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="625.0" x2="522.0" y2="615.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="625.0" x2="527.0" y2="615.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="530.0" x2="600.0" y2="524.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="530.0" x2="600.0" y2="536.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="584.0" cy="530.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="524.0" y="602.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="613.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="559.0" y="512.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="575.0" y="523.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="515.0,345.0 578.0,345.0 578.0,430.0 600.0,430.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="350.0" x2="522.0" y2="340.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="350.0" x2="527.0" y2="340.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="430.0" x2="600.0" y2="424.0" stroke="#222" stroke-width="1.6"/>
+<line x1="589.0" y1="430.0" x2="600.0" y2="436.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="584.0" cy="430.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="524.0" y="327.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="338.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="559.0" y="412.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="575.0" y="423.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="820.0,430.0 882.0,430.0 882.0,225.0 925.0,225.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="827.0" y1="435.0" x2="827.0" y2="425.0" stroke="#222" stroke-width="1.6"/>
+<line x1="832.0" y1="435.0" x2="832.0" y2="425.0" stroke="#222" stroke-width="1.6"/>
+<line x1="918.0" y1="220.0" x2="918.0" y2="230.0" stroke="#222" stroke-width="1.6"/>
+<line x1="913.0" y1="220.0" x2="913.0" y2="230.0" stroke="#222" stroke-width="1.6"/>
+<rect x="829.0" y="412.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="845.0" y="423.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="884.0" y="207.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="900.0" y="218.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<polyline points="515.0,665.0 870.0,665.0 870.0,625.0 925.0,625.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="670.0" x2="522.0" y2="660.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="670.0" x2="527.0" y2="660.0" stroke="#222" stroke-width="1.6"/>
+<line x1="914.0" y1="625.0" x2="925.0" y2="619.0" stroke="#222" stroke-width="1.6"/>
+<line x1="914.0" y1="625.0" x2="925.0" y2="631.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="909.0" cy="625.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="524.0" y="647.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="658.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="884.0" y="607.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="900.0" y="618.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="820.0,505.0 925.0,505.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="827.0" y1="510.0" x2="827.0" y2="500.0" stroke="#222" stroke-width="1.6"/>
+<line x1="832.0" y1="510.0" x2="832.0" y2="500.0" stroke="#222" stroke-width="1.6"/>
+<line x1="918.0" y1="500.0" x2="918.0" y2="510.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="911.0" cy="505.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="829.0" y="487.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="845.0" y="498.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="884.0" y="487.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="900.0" y="498.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..1</text>
+<polyline points="515.0,300.0 860.0,300.0 860.0,460.0 925.0,460.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="522.0" y1="305.0" x2="522.0" y2="295.0" stroke="#222" stroke-width="1.6"/>
+<line x1="527.0" y1="305.0" x2="527.0" y2="295.0" stroke="#222" stroke-width="1.6"/>
+<line x1="914.0" y1="460.0" x2="925.0" y2="454.0" stroke="#222" stroke-width="1.6"/>
+<line x1="914.0" y1="460.0" x2="925.0" y2="466.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="909.0" cy="460.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="524.0" y="282.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="540.0" y="293.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="884.0" y="442.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="900.0" y="453.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="1150.0,505.0 1275.0,505.0 1275.0,385.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="1157.0" y1="510.0" x2="1157.0" y2="500.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1162.0" y1="510.0" x2="1162.0" y2="500.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1275.0" y1="396.0" x2="1269.0" y2="385.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1275.0" y1="396.0" x2="1281.0" y2="385.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="1275.0" cy="401.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="1159.0" y="487.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="1175.0" y="498.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="1259.0" y="392.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="1275.0" y="403.9" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="410.0,250.0 410.0,222.0 835.0,222.0 835.0,14.0 1275.0,14.0 1275.0,235.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="415.0" y1="243.0" x2="405.0" y2="243.0" stroke="#222" stroke-width="1.6"/>
+<line x1="415.0" y1="238.0" x2="405.0" y2="238.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1275.0" y1="224.0" x2="1281.0" y2="235.0" stroke="#222" stroke-width="1.6"/>
+<line x1="1275.0" y1="224.0" x2="1269.0" y2="235.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="1275.0" cy="219.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="394.0" y="207.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="410.0" y="218.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="1259.0" y="192.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="1275.0" y="203.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<polyline points="345.0,250.0 345.0,115.0 225.0,115.0" fill="none" stroke="#222" stroke-width="1.6"/>
+<line x1="350.0" y1="243.0" x2="340.0" y2="243.0" stroke="#222" stroke-width="1.6"/>
+<line x1="350.0" y1="238.0" x2="340.0" y2="238.0" stroke="#222" stroke-width="1.6"/>
+<line x1="236.0" y1="115.0" x2="225.0" y2="121.0" stroke="#222" stroke-width="1.6"/>
+<line x1="236.0" y1="115.0" x2="225.0" y2="109.0" stroke="#222" stroke-width="1.6"/>
+<circle cx="241.0" cy="115.0" r="4.2" fill="#FFF" stroke="#222" stroke-width="1.5"/>
+<rect x="329.0" y="207.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="345.0" y="218.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">1</text>
+<rect x="234.0" y="97.0" width="32" height="15" rx="2" fill="#FFF" fill-opacity="0.92"/>
+<text x="250.0" y="108.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#8B0000">0..N</text>
+<line x1="775.0" y1="110.0" x2="783.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="788.0" y1="110.0" x2="796.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="801.0" y1="110.0" x2="809.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="814.0" y1="110.0" x2="822.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="827.0" y1="110.0" x2="835.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="840.0" y1="110.0" x2="848.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="853.0" y1="110.0" x2="861.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="866.0" y1="110.0" x2="874.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="879.0" y1="110.0" x2="887.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="892.0" y1="110.0" x2="900.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="905.0" y1="110.0" x2="913.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<line x1="918.0" y1="110.0" x2="925.0" y2="110.0" stroke="#555" stroke-width="1.8"/>
+<polygon points="925.0,110.0 915.9,114.1 915.9,105.9" fill="#555"/>
+<rect x="789.6" y="83.1" width="120.9" height="17.8" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="850.0" y="95.8" text-anchor="middle" font-size="11" font-weight="bold" font-style="normal" fill="#555">rujukan (tanpa FK)</text>
+<rect x="20" y="918" width="920" height="34" rx="4" fill="#F5F7FA" stroke="#B0BEC5" stroke-width="1.2"/>
+<text x="480.0" y="939.2" text-anchor="middle" font-size="12" font-weight="normal" font-style="normal" fill="#333">Keterangan: Tebal = PK  |  Miring = FK  |  UQ = Unique  |  Notasi Crow&#x27;s Foot + label merah = kardinalitas  |  Garis putus = rujukan tanpa FK</text>
+</svg>

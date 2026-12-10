@@ -1,0 +1,22 @@
+flowchart TB
+    D5[(D5 Standar Antropometri)]
+    P2((P-2 batas))
+    D3[(D3 Penimbangan & Status Gizi)]
+    P31((P-3.1 Hitung umur & koreksi posisi))
+    P32((P-3.2 Hitung Z-score & kategori))
+    P33((P-3.3 Nilai N/T & 2T))
+    P34((P-3.4 Evaluasi 4 aturan rujukan))
+    KADER[Kader Posyandu]
+    P4((P-4 batas))
+    P2 -->|"1 [L1 #9]"| P31
+    P31 -->|2| P32
+    P31 -->|3| P33
+    D5 -->|"4 [L1 #13a]"| P32
+    D5 -->|"5 [L1 #13b]"| P33
+    D3 -->|"6 [L1 #12a]"| P33
+    D3 -->|"7 [L1 #12b]"| P34
+    P32 -->|8| P34
+    P33 -->|9| P34
+    P34 -->|"10 [L1 #14]"| D3
+    P34 -->|"11 [L1 #15]"| KADER
+    P34 -->|"12 [L1 #16]"| P4

@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="CAKAP-G1-v2" version="24.0.0">
+  <diagram id="DFD_Konteks" name="DFD_Konteks">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="680">
+      <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="P0" value="0
+Sistem CAKAP" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#8A6D00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="450" y="266" width="240" height="148" as="geometry"/></mxCell>
+      <mxCell id="KADER" value="Kader Posyandu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="35" width="220" height="56" as="geometry"/></mxCell>
+      <mxCell id="BIDAN" value="Bidan Desa / Petugas Gizi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="870" y="35" width="240" height="56" as="geometry"/></mxCell>
+      <mxCell id="IBU" value="Ibu Balita" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="585" width="220" height="56" as="geometry"/></mxCell>
+      <mxCell id="WA" value="Layanan WhatsApp
+(simulasi)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="870" y="585" width="240" height="60" as="geometry"/></mxCell>
+      <mxCell id="e1" value="data balita, penimbangan, tiket, riwayat, rekap, luring, login" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="KADER" target="P0"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e2" value="konfirmasi, validasi, status gizi, tiket/QR, KMS, SKDN, sinkron, sesi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="P0" target="KADER"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e3" value="tindak lanjut, permintaan riwayat/rekap/audit, login, akun kader" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="BIDAN" target="P0"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e4" value="daftar rujukan/2T, KMS, SKDN PDF/Excel, jejak audit, sesi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="P0" target="BIDAN"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e5" value="nomor telepon &amp; OTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="IBU" target="P0"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e6" value="grafik KMS &amp; status bahasa awam" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="P0" target="IBU"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e7" value="pesan tiket rujukan, kode OTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="P0" target="WA"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e8" value="status pengiriman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="WA" target="P0"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

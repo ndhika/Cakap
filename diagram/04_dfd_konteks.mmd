@@ -1,0 +1,14 @@
+flowchart LR
+    KADER[Kader Posyandu]
+    BIDAN[Bidan Desa / Petugas Gizi]
+    IBU[Ibu Balita]
+    WA["Layanan WhatsApp (simulasi)"]
+    P0((0 Sistem CAKAP))
+    KADER -->|"data balita, penimbangan, tiket, riwayat, rekap, luring, login"| P0
+    P0 -->|"konfirmasi, validasi, status gizi, tiket/QR, KMS, SKDN, sinkron, sesi"| KADER
+    BIDAN -->|"tindak lanjut, permintaan riwayat/rekap/audit, login, akun kader"| P0
+    P0 -->|"daftar rujukan & 2T, KMS, SKDN, audit, sesi"| BIDAN
+    IBU -->|"nomor telepon & OTP"| P0
+    P0 -->|"grafik KMS & status bahasa awam"| IBU
+    P0 -->|"pesan tiket rujukan & OTP"| WA
+    WA -->|"status pengiriman"| P0

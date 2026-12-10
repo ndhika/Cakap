@@ -1,0 +1,29 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="CAKAP-G1-v2" version="24.0.0">
+  <diagram id="Arsitektur_PWA_Monolit" name="Arsitektur_PWA_Monolit">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="740">
+      <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="CLI" value="Klien PWA (HTML5+JS, Service Worker, IndexedDB, Mesin Aturan)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#EEF4FB;strokeColor=#2F5597;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="25" y="20" width="890" height="245" as="geometry"/></mxCell>
+      <mxCell id="SW" value="Service Worker (cache + tabel Permenkes 2/2020)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="55" y="75" width="355" height="62" as="geometry"/></mxCell>
+      <mxCell id="UI" value="Antarmuka Satu Layar (bundle &lt;= 5 MB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="485" y="75" width="400" height="62" as="geometry"/></mxCell>
+      <mxCell id="IDB" value="IndexedDB (data lokal + antrean UUID)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#8A6D00;" vertex="1" parent="1"><mxGeometry x="55" y="178" width="355" height="66" as="geometry"/></mxCell>
+      <mxCell id="ENG" value="Mesin Aturan Luring (Z-score, N/T, 2T, Rujukan)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="485" y="178" width="400" height="66" as="geometry"/></mxCell>
+      <mxCell id="SRV" value="Server Monolit Modular (PHP 8.2 / Laravel 11)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#EDF7F0;strokeColor=#1E7E34;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="25" y="345" width="545" height="370" as="geometry"/></mxCell>
+      <mxCell id="API" value="REST API + Validasi Ulang + RBAC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="55" y="398" width="485" height="56" as="geometry"/></mxCell>
+      <mxCell id="MOD" value="6 Modul: Autentikasi | Balita | Penimbangan | Rujukan | SKDN | Audit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="55" y="485" width="485" height="62" as="geometry"/></mxCell>
+      <mxCell id="DB" value="MySQL 8 (NIK AES-256-GCM)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#8A6D00;" vertex="1" parent="1"><mxGeometry x="55" y="578" width="250" height="62" as="geometry"/></mxCell>
+      <mxCell id="BKP" value="Cadangan Harian Terenkripsi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="578" width="205" height="62" as="geometry"/></mxCell>
+      <mxCell id="WA" value="Layanan WhatsApp (Simulasi/Mock)" style="rounded=1;dashed=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#555555;" vertex="1" parent="1"><mxGeometry x="635" y="480" width="280" height="74" as="geometry"/></mxCell>
+      <mxCell id="e1" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="SW" target="IDB"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="UI" target="ENG"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="UI" target="IDB"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e4" value="HTTPS sinkron UUID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="IDB" target="API"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="API" target="MOD"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="MOD" target="DB"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e7" value="backup harian" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="DB" target="BKP"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e8" value="tiket / OTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="MOD" target="WA"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

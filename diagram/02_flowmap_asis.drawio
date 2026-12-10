@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="CAKAP-G1-v2" version="24.0.0">
+  <diagram id="FlowMap_As_Is" name="FlowMap_As_Is">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1180">
+      <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="s1" value="1. Datang membawa Buku KIA
+fisik (20–30% lupa / rusak)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="25" y="75" width="260" height="74" as="geometry"/></mxCell>
+      <mxCell id="s2" value="2. Cari nama balita di
+buku register folio tebal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="345" y="165" width="270" height="64" as="geometry"/></mxCell>
+      <mxCell id="s3" value="3. Timbang dacin / digital;
+anak bergerak aktif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="345" y="255" width="270" height="64" as="geometry"/></mxCell>
+      <mxCell id="s4" value="4. Tulis berat di secarik
+kertas memo bekas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="345" y="345" width="270" height="68" as="geometry"/></mxCell>
+      <mxCell id="s5" value="5. Salin ke register, plot
+kurva KMS manual
+(3–5 menit/anak)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="345" y="440" width="270" height="76" as="geometry"/></mxCell>
+      <mxCell id="s7" value="7. Beri PMT penyuluhan &amp;
+pengumuman status lisan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="345" y="650" width="270" height="62" as="geometry"/></mxCell>
+      <mxCell id="s8" value="8. Terima PMT &amp; pulang
+(antrean 40–50 balita;
+risiko stigma BGM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="25" y="735" width="260" height="76" as="geometry"/></mxCell>
+      <mxCell id="s9" value="9. Foto register buram,
+kirim ke grup WA bidan
+(hanya jika tampak kurus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="345" y="745" width="270" height="78" as="geometry"/></mxCell>
+      <mxCell id="s10" value="10. Buka foto WA / register
+1–2 minggu kemudian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="675" y="830" width="260" height="68" as="geometry"/></mxCell>
+      <mxCell id="s11" value="11. Cari balita 2T manual;
+tindak lanjut tanpa catatan
+terstruktur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="675" y="925" width="260" height="74" as="geometry"/></mxCell>
+      <mxCell id="s12" value="12. H+3: rekap SKDN manual
+dengan kalkulator di rumah,
+antar ke Puskesmas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="345" y="985" width="270" height="76" as="geometry"/></mxCell>
+      <mxCell id="s13" value="13. Terima rekap SKDN
+terlambat (tgl 28–29,
+lewat cut-off tgl 25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1"><mxGeometry x="675" y="1065" width="260" height="74" as="geometry"/></mxCell>
+      <mxCell id="s6" value="6. Cek lembar bulan lalu (2T)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#B07D00;" vertex="1" parent="1"><mxGeometry x="350" y="536" width="260" height="84" as="geometry"/></mxCell>
+      <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e6" value="jarang dicek" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s6" target="s7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s7" target="s8"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s7" target="s9"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e9" value="via WA" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s9" target="s10"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s10" target="s11"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e11" value="H+3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s9" target="s12"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="s12" target="s13"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

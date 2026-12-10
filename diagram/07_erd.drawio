@@ -1,0 +1,141 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="CAKAP-G1-v2" version="24.0.0">
+  <diagram id="ERD_CAKAP_11_Entitas" name="ERD_CAKAP_11_Entitas">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="965">
+      <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="E01" value="E-01 Posyandu
+---
+posyandu_id [PK]
+nama
+desa
+rw
+bidan_pembina_id [FK]" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="20" y="295" width="195" height="131" as="geometry"/></mxCell>
+      <mxCell id="E02" value="E-02 Pengguna
+---
+pengguna_id [PK]
+username [UQ]
+password_hash
+nama
+peran
+posyandu_id [FK]
+aktif" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="305" y="250" width="210" height="169" as="geometry"/></mxCell>
+      <mxCell id="E03" value="E-03 Wali
+---
+wali_id (UUID) [PK]
+nama
+telepon [UQ]
+nik_terenkripsi
+hubungan
+otp_hash
+otp_kadaluarsa
+otp_percobaan
+otp_diminta_pada" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="20" y="620" width="205" height="207" as="geometry"/></mxCell>
+      <mxCell id="E04" value="E-04 Balita
+---
+balita_id (UUID) [PK]
+nama
+tanggal_lahir
+jenis_kelamin
+posyandu_id [FK]
+wali_id [FK]
+punya_kms
+dibuat_pada" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="305" y="585" width="210" height="188" as="geometry"/></mxCell>
+      <mxCell id="E05" value="E-05 PersetujuanWali
+---
+persetujuan_id [PK]
+balita_id [FK]
+wali_id [FK]
+versi_teks
+disetujui_pada
+dicatat_oleh [FK]" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="600" y="725" width="215" height="150" as="geometry"/></mxCell>
+      <mxCell id="E06" value="E-06 Penimbangan
+---
+penimbangan_id [PK]
+balita_id [FK]
+tanggal_timbang
+berat_kg
+tinggi_cm
+posisi_ukur
+umur_bulan
+dicatat_oleh [FK]
+dibuat_pada
+diterima_server_pada" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="600" y="395" width="220" height="226" as="geometry"/></mxCell>
+      <mxCell id="E07" value="E-07 StatusGizi
+---
+penimbangan_id [PK,FK]
+z_bbu
+z_tbu
+z_bbtb
+kategori_bbu
+kategori_tbu
+kategori_bbtb
+naik_tidak
+dua_t
+bgm
+perlu_rujukan
+alasan_rujukan
+versi_standar" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="925" y="32" width="225" height="283" as="geometry"/></mxCell>
+      <mxCell id="E08" value="E-08 Rujukan
+---
+rujukan_id [PK]
+kode_tiket [UQ]
+balita_id [FK]
+penimbangan_id [FK,UQ]
+alasan
+status
+status_kirim
+dikirim_pada
+diterbitkan_oleh [FK]
+diterbitkan_pada
+diterima_server_pada
+diterima_pada
+selesai_pada" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="925" y="430" width="225" height="283" as="geometry"/></mxCell>
+      <mxCell id="E09" value="E-09 TindakLanjut
+---
+tindak_lanjut_id [PK]
+rujukan_id [FK]
+dicatat_oleh [FK]
+catatan
+status_baru
+dicatat_pada" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="1185" y="235" width="180" height="150" as="geometry"/></mxCell>
+      <mxCell id="E10" value="E-10 StandarAntropometri
+---
+standar_id [PK]
+indeks
+jenis_kelamin
+nilai_acuan
+sd_min3 .. sd_plus3
+median
+kbm_gram
+versi" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="545" y="25" width="230" height="188" as="geometry"/></mxCell>
+      <mxCell id="E11" value="E-11 JejakAudit
+---
+audit_id [PK]
+pengguna_id [FK]
+jenis_aksi
+jenis_objek
+objek_id
+detail
+waktu" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="20" y="25" width="205" height="169" as="geometry"/></mxCell>
+      <mxCell id="r1" value="1 : 0..N (kader)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E01" target="E02"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r2" value="0..1 : 0..N (pembina)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E01"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r3" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E01" target="E04"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r4" value="1 : 1..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E03" target="E04"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r5" value="1 : 1..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E04" target="E05"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r6" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E03" target="E05"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r7" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E05"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r8" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E04" target="E06"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r9" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E06"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r10" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E06" target="E07"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r11" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E04" target="E08"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r12" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E06" target="E08"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r13" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E08"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r14" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E08" target="E09"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r15" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E09"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r16" value="1 : 0..N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E02" target="E11"><mxGeometry relative="1" as="geometry"/></mxCell>
+      <mxCell id="r17" value="rujukan (tanpa FK)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#222222;endArrow=classic;" edge="1" parent="1" source="E10" target="E07"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

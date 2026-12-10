@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680">
+<rect width="1040" height="680" fill="#FFFFFF"/>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F4E79"/>
+  </marker>
+  <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#666"/>
+  </marker>
+</defs>
+<style>text { font-family: Arial, Helvetica, sans-serif; }</style>
+<rect x="25" y="25" width="260" height="44" fill="#E8F0FE" stroke="none"/>
+<rect x="25" y="25" width="38" height="44" fill="#CFE0FC" stroke="none"/>
+<line x1="25" y1="25" x2="285" y2="25" stroke="#1F4E79" stroke-width="2"/>
+<line x1="25" y1="69" x2="285" y2="69" stroke="#1F4E79" stroke-width="2"/>
+<line x1="25" y1="25" x2="25" y2="69" stroke="#1F4E79" stroke-width="2"/>
+<line x1="63" y1="25" x2="63" y2="69" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="44.0" y="51.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#1F3864">D5</text>
+<text x="69.0" y="51.5" text-anchor="start" font-size="13" font-weight="normal" font-style="normal" fill="#111">Standar Antropometri</text>
+<ellipse cx="520" cy="48" rx="130" ry="32" fill="#F2F2F2" stroke="#555" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="520.0" y="44.6" text-anchor="middle" font-size="13" font-weight="normal" font-style="normal" fill="#111">P-2 (batas)</text>
+<text x="520.0" y="60.5" text-anchor="middle" font-size="13" font-weight="normal" font-style="normal" fill="#111">Catat penimbangan</text>
+<rect x="730" y="25" width="285" height="44" fill="#E8F0FE" stroke="none"/>
+<rect x="730" y="25" width="38" height="44" fill="#CFE0FC" stroke="none"/>
+<line x1="730" y1="25" x2="1015" y2="25" stroke="#1F4E79" stroke-width="2"/>
+<line x1="730" y1="69" x2="1015" y2="69" stroke="#1F4E79" stroke-width="2"/>
+<line x1="730" y1="25" x2="730" y2="69" stroke="#1F4E79" stroke-width="2"/>
+<line x1="768" y1="25" x2="768" y2="69" stroke="#1F4E79" stroke-width="1.5"/>
+<text x="749.0" y="51.5" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#1F3864">D3</text>
+<text x="774.0" y="51.5" text-anchor="start" font-size="13" font-weight="normal" font-style="normal" fill="#111">Penimbangan &amp; Status Gizi</text>
+<ellipse cx="520" cy="175" rx="145" ry="42" fill="#FFF3CD" stroke="#8A6D00" stroke-width="1.8"/>
+<text x="520.0" y="163.7" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">P-3.1</text>
+<text x="520.0" y="179.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">Hitung umur &amp;</text>
+<text x="520.0" y="195.4" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">koreksi posisi ukur</text>
+<ellipse cx="260" cy="335" rx="145" ry="42" fill="#FFF3CD" stroke="#8A6D00" stroke-width="1.8"/>
+<text x="260.0" y="323.7" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">P-3.2</text>
+<text x="260.0" y="339.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">Hitung Z-score &amp;</text>
+<text x="260.0" y="355.4" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">kategori status gizi</text>
+<ellipse cx="680" cy="335" rx="145" ry="42" fill="#FFF3CD" stroke="#8A6D00" stroke-width="1.8"/>
+<text x="680.0" y="323.7" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">P-3.3</text>
+<text x="680.0" y="339.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">Nilai kenaikan BB</text>
+<text x="680.0" y="355.4" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">(N/T) &amp; deteksi 2T</text>
+<ellipse cx="520" cy="490" rx="148" ry="42" fill="#FFF3CD" stroke="#8A6D00" stroke-width="1.8"/>
+<text x="520.0" y="478.7" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">P-3.4</text>
+<text x="520.0" y="494.6" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">Evaluasi 4 aturan</text>
+<text x="520.0" y="510.4" text-anchor="middle" font-size="13" font-weight="bold" font-style="normal" fill="#111">rujukan (tabel keputusan)</text>
+<rect x="240" y="600" width="210" height="54" rx="3" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
+<text x="345.0" y="631.9" text-anchor="middle" font-size="14" font-weight="bold" font-style="normal" fill="#0F3D1A">Kader Posyandu</text>
+<ellipse cx="740" cy="625" rx="130" ry="32" fill="#F2F2F2" stroke="#555" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="740.0" y="621.6" text-anchor="middle" font-size="13" font-weight="normal" font-style="normal" fill="#111">P-4 (batas)</text>
+<text x="740.0" y="637.5" text-anchor="middle" font-size="13" font-weight="normal" font-style="normal" fill="#111">Kelola rujukan</text>
+<polyline points="520.0,80.0 520.0,133.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="520.0,133.0 515.9,123.9 524.1,123.9" fill="#222"/>
+<rect x="532.8" y="110.5" width="70.5" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="568.0" y="124.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">1 [L1 #9]</text>
+<polyline points="415.0,204.0 295.0,294.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="295.0,294.0 299.9,285.3 304.8,291.8" fill="#222"/>
+<rect x="204.3" y="230.5" width="191.4" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="300.0" y="244.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">2: umur &amp; tinggi terkoreksi</text>
+<polyline points="580.0,212.0 655.0,294.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="655.0,294.0 645.8,290.0 651.8,284.5" fill="#222"/>
+<rect x="592.6" y="240.5" width="110.8" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="648.0" y="254.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">3: umur (bulan)</text>
+<polyline points="115.0,69.0 115.0,295.0 175.0,308.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="175.0,308.0 165.2,310.1 166.9,302.1" fill="#222"/>
+<rect x="47.8" y="185.5" width="144.4" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="120.0" y="199.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">4 [L1 #13a]: Z-score</text>
+<polyline points="210.0,69.0 210.0,102.0 725.0,102.0 725.0,293.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="725.0,293.0 720.9,283.9 729.1,283.9" fill="#222"/>
+<rect x="666.2" y="185.5" width="117.5" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="725.0" y="199.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">5 [L1 #13b]: KBM</text>
+<polyline points="855.0,69.0 855.0,335.0 825.0,335.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="825.0,335.0 834.1,330.9 834.1,339.1" fill="#222"/>
+<rect x="772.7" y="225.5" width="164.6" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="855.0" y="239.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">6 [L1 #12a]: riwayat BB</text>
+<polyline points="925.0,69.0 925.0,490.0 668.0,490.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="668.0,490.0 677.1,485.9 677.1,494.1" fill="#222"/>
+<rect x="744.2" y="464.5" width="211.6" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="850.0" y="478.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">7 [L1 #12b]: riwayat cek tiket</text>
+<polyline points="310.0,375.0 435.0,456.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="435.0,456.0 425.1,454.5 429.6,447.6" fill="#222"/>
+<rect x="242.4" y="414.5" width="151.1" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="318.0" y="428.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">8: Z-score &amp; kategori</text>
+<polyline points="645.0,376.0 570.0,450.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="570.0,450.0 573.6,440.7 579.4,446.5" fill="#222"/>
+<rect x="581.2" y="408.5" width="137.7" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="650.0" y="422.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">9: N/T, 2T, selisih</text>
+<polyline points="650.0,514.0 985.0,514.0 985.0,69.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="985.0,69.0 989.1,78.1 980.9,78.1" fill="#222"/>
+<rect x="805.9" y="520.5" width="198.2" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="905.0" y="534.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">10 [L1 #14]: status &amp; risiko</text>
+<polyline points="455.0,528.0 370.0,600.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="370.0,600.0 374.3,591.0 379.6,597.2" fill="#222"/>
+<rect x="215.8" y="552.5" width="218.3" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="325.0" y="566.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">11 [L1 #15]: hasil &amp; peringatan</text>
+<polyline points="580.0,528.0 695.0,598.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<polygon points="695.0,598.0 685.1,596.7 689.3,589.8" fill="#222"/>
+<rect x="612.6" y="550.5" width="184.7" height="19.0" rx="3" fill="#FFF" fill-opacity="0.95"/>
+<text x="705.0" y="564.2" text-anchor="middle" font-size="12" font-weight="bold" font-style="normal" fill="#1F3864">12 [L1 #16]: Perlu Rujukan</text>
+</svg>

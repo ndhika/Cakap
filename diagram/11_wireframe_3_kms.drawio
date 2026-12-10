@@ -1,0 +1,12 @@
+<mxfile host="app.diagrams.net" modified="2026-11-21T00:00:00.000Z" agent="CAKAP-G1-v2" version="24.0.0">
+  <diagram id="Wireframe_3_KMS_Riwayat" name="Wireframe_3_KMS_Riwayat">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="540" pageHeight="760">
+      <root>
+      <mxCell id="0"/>
+      <mxCell id="1" parent="0"/>
+      <mxCell id="wf3" value="Wireframe 3: Riwayat &amp; Grafik KMS Digital (Kader/Bidan/Ibu)
+[REQ-F08, F09, F10, F11, N07]" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FFFFFF;strokeColor=#2F5597;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="500" height="700" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

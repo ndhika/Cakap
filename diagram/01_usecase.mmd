@@ -1,0 +1,23 @@
+flowchart LR
+    KADER["«aktor»\nKader Posyandu"]
+    IBU["«aktor»\nIbu Balita"]
+    BIDAN["«aktor»\nBidan Desa / Petugas Gizi"]
+    WA["«aktor eksternal»\nLayanan WhatsApp (simulasi)"]
+    subgraph CAKAP["Sistem CAKAP"]
+        UC01(["UC-01: Daftarkan balita & wali"])
+        UC02(["UC-02: Catat penimbangan"])
+        UC03(["UC-03: Hitung status gizi & deteksi risiko"])
+        UC04(["UC-04: Terbitkan & bagikan tiket rujukan"])
+        UC05(["UC-05: Tindak lanjuti rujukan"])
+        UC06(["UC-06: Lihat riwayat & grafik KMS"])
+        UC07(["UC-07: Susun rekap SKDN"])
+        UC08(["UC-08: Sinkronkan data luring"])
+        UC09(["UC-09: Kelola akun pengguna"])
+        UC02 -.->|«include»| UC03
+        UC04 -.->|"«extend» [Perlu Rujukan]"| UC03
+    end
+    KADER --- UC01 & UC02 & UC04 & UC08 & UC06 & UC07
+    IBU --- UC06
+    BIDAN --- UC06 & UC07 & UC05 & UC09
+    UC04 --- WA
+    UC06 --- WA
