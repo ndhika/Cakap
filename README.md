@@ -93,6 +93,7 @@ npm run preview
 
 ## Dokumen & Sumber Diagram
 
+- [`PRD.md`](PRD.md) — Product Requirements Document, checklist angka/batasan, kontrak respons `meta`, aturan best practices tim, dan backlog 15 tiket.
 - [`TECHSTACK.md`](TECHSTACK.md) — Spesifikasi arsitektur, aturan validasi Z-score/2T/BGM/Wasting, dan kontrak API.
 - [`diagram/`](diagram/) — Seluruh sumber diagram terstruktur (`.svg`, `.drawio`, `.mmd`) dan skema [`diagram/ddl.sql`](diagram/ddl.sql).
 - [`docs/`](docs/) — Dokumen spesifikasi proyek (`P03`, `P05`, dan `G1 v2`).

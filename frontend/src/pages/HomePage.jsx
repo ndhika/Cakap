@@ -53,12 +53,12 @@ export default function HomePage() {
       const res = await checkApiHealth();
       setHealthState({
         status: 'ok',
-        message: `API Aktif (${res.service || 'cakap-api'}) — ${res.timestamp || 'OK'}`,
+        message: `[${res.meta?.code || 'OK'}] ${res.meta?.message || 'API Aktif'} (${res.data?.service || 'cakap-api'} — ${res.meta?.timestamp || ''})`,
       });
     } catch (err) {
       setHealthState({
         status: 'error',
-        message: `Tidak terhubung ke ${API_BASE_URL} (${err.message})`,
+        message: `[${err.code || 'NETWORK_ERROR'}] Tidak terhubung ke ${API_BASE_URL} (${err.message})`,
       });
     }
   }

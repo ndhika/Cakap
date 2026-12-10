@@ -1,20 +1,26 @@
 <?php
 
+use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-$stubResponse = static fn (string $endpoint) => response()->json([
-    'status' => 'not_implemented',
-    'endpoint' => $endpoint,
-    'message' => 'Kerangka kontrak API tersedia; siap diimplementasikan pada backlog fitur.',
-], 501);
+$stubResponse = static fn (string $endpoint) => ApiResponse::error(
+    'ENDPOINT_NOT_IMPLEMENTED',
+    'Kerangka kontrak API tersedia; siap diimplementasikan pada backlog fitur.',
+    501,
+    null,
+    ['endpoint' => $endpoint]
+);
 
 Route::get('/health', static function () {
-    return response()->json([
-        'status' => 'ok',
-        'service' => 'cakap-api',
-        'timestamp' => now()->toIso8601String(),
-    ]);
+    return ApiResponse::success(
+        [
+            'service' => 'cakap-api',
+            'architecture' => 'modular-monolith',
+        ],
+        'HEALTH_OK',
+        'Layanan API CAKAP beroperasi normal.'
+    );
 });
 
 Route::post('/auth/login', static fn () => $stubResponse('POST /api/auth/login'));

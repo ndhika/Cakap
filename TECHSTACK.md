@@ -131,7 +131,7 @@ cakap/
 
 ## 6. KONTRAK REST API (12 ENDPOINT)
 
-Seluruh *endpoint* terproteksi menyertakan *header* `Authorization: Bearer <token_sanctum>` dan `Accept: application/json`.
+Seluruh *endpoint* terproteksi menyertakan *header* `Authorization: Bearer <token_sanctum>` dan `Accept: application/json`. Seluruh respons JSON API (baik sukses `2xx` maupun galat `4xx`/`5xx`) wajib dibungkus melalui `App\Support\ApiResponse` dengan format standar `{ "meta": { "success", "http_status", "code", "message", "timestamp" }, "data": ..., "errors": ... }` (lihat rincian lengkap pada [`PRD.md`](PRD.md)).
 
 | Modul | Method & Endpoint | Aktor | Fungsi & Kode Respons |
 | :--- | :--- | :--- | :--- |
