@@ -48,7 +48,7 @@ class NikCryptoService
 
     private function resolveKey(): string
     {
-        $raw = (string) env('NIK_ENCRYPTION_KEY', config('app.key', ''));
+        $raw = (string) (env('NIK_ENCRYPTION_KEY') ?: config('app.key', ''));
         if ($raw === '') {
             throw new RuntimeException('NIK_ENCRYPTION_KEY belum dikonfigurasi.');
         }
