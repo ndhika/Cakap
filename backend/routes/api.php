@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Balita\Controllers\RiwayatController;
 use App\Modules\Audit\Controllers\AuditController;
 use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Auth\Controllers\KaderController;
@@ -50,7 +51,7 @@ Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) 
 
     Route::middleware('role:kader,bidan')->group(static function () use ($stubResponse) {
         Route::get('/rujukan', static fn () => $stubResponse('GET /api/rujukan'));
-        Route::get('/balita/{id}/riwayat', static fn (Request $request, string $id) => $stubResponse("GET /api/balita/{$id}/riwayat"));
+        Route::get('/balita/{id}/riwayat', RiwayatController::class);
         Route::post('/skdn/export', static fn () => $stubResponse('POST /api/skdn/export'));
     });
 });
