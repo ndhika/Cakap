@@ -73,6 +73,8 @@ test('roundHalfUp membulatkan 2 desimal simetris half-up termasuk bilangan negat
   assert.equal(roundHalfUp(-2.004, 2), -2.0);
   assert.equal(roundHalfUp(2.675, 2), 2.68);
   assert.equal(roundHalfUp(-0.001, 2), 0);
+  assert.equal(roundHalfUp(-3.1249999999999973, 2), -3.13);
+  assert.equal(roundHalfUp(-1.3749999999999996, 2), -1.38);
 });
 
 test('hitungUmurBulan menghitung bulan penuh secara deterministik', () => {

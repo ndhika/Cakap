@@ -69,6 +69,8 @@ class AntropometriServiceTest extends TestCase
         $this->assertSame(-2.0, $this->service->roundHalfUp(-2.004, 2));
         $this->assertSame(2.68, $this->service->roundHalfUp(2.675, 2));
         $this->assertSame(0.0, $this->service->roundHalfUp(-0.001, 2));
+        $this->assertSame(-3.13, $this->service->roundHalfUp(-3.1249999999999973, 2));
+        $this->assertSame(-1.38, $this->service->roundHalfUp(-1.3749999999999996, 2));
     }
 
     public function test_hitung_umur_bulan_penuh(): void

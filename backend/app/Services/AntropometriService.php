@@ -34,9 +34,11 @@ class AntropometriService
             return 0.0;
         }
 
-        $rounded = round($value, $decimals, PHP_ROUND_HALF_UP);
+        $sign = $value < 0 ? -1 : 1;
+        $factor = 10 ** $decimals;
+        $rounded = $sign * floor(abs($value) * $factor + 0.5 + 1e-12) / $factor;
 
-        return $rounded == 0.0 ? 0.0 : $rounded;
+        return $rounded == 0.0 ? 0.0 : (float) $rounded;
     }
 
     public function hitungUmurBulan(?string $tanggalLahir, ?string $tanggalTimbang): ?int
