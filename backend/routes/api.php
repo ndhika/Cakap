@@ -34,7 +34,7 @@ Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) 
 
     Route::middleware('role:kader')->group(static function () use ($stubResponse) {
         Route::get('/sync/pull', [SyncController::class, 'pull']);
-        Route::post('/sync/push', static fn () => $stubResponse('POST /api/sync/push'));
+        Route::post('/sync/push', [SyncController::class, 'push']);
         Route::post('/rujukan/{id}/share', static fn (Request $request, string $id) => $stubResponse("POST /api/rujukan/{$id}/share"));
     });
 
