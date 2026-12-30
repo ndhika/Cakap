@@ -23,6 +23,7 @@ import BidanKelolaPage from './pages/BidanKelolaPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
 import PenimbanganPage from './pages/PenimbanganPage';
+import RiwayatKmsPage from './pages/RiwayatKmsPage.jsx';
 import { createLocalMeta } from './services/api.js';
 import {
   getDefaultRouteByRole,
@@ -499,6 +500,7 @@ export default function App() {
           <Route path="beranda" element={<KaderTimbangPage />} />
           <Route path="timbang" element={<PenimbanganPage />} />
           <Route path="balita/baru" element={<DaftarBalitaPage />} />
+          <Route path="balita/:id/kms" element={<RiwayatKmsPage role="kader" />} />
           <Route
             path="rujukan"
             element={
@@ -541,6 +543,7 @@ export default function App() {
               />
             }
           />
+          <Route path="balita/:id/kms" element={<RiwayatKmsPage role="bidan" />} />
           <Route
             path="riwayat"
             element={
