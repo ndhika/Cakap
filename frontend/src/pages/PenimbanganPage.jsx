@@ -1,3 +1,5 @@
+import TiketRujukanModal from '../components/TiketRujukanModal.jsx';
+import { issueRujukanTicket } from '../db/rujukanRepository.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -196,6 +198,24 @@ export default function PenimbanganPage() {
   const [pendingConfirm, setPendingConfirm] = useState(null);
   const [confirmedFlags, setConfirmedFlags] = useState({ weight: false, duplicate: false });
   const [hasil, setHasil] = useState(null);
+  const [activeRujukan, setActiveRujukan] = useState(null);
+  const [isTiketModalOpen, setIsTiketModalOpen] = useState(false);
+
+  async function handleTerbitkanRujukan() {
+    if (!hasil?.balita?.balita_id || !hasil?.penimbangan?.penimbangan_id) return;
+
+    const res = await issueRujukanTicket({
+      balita_id: hasil.balita.balita_id,
+      penimbangan_id: hasil.penimbangan.penimbangan_id,
+      alasan: hasil.evaluasi?.alasan_rujukan,
+      diterbitkan_oleh: hasil.penimbangan.dicatat_oleh ?? null,
+    });
+
+    if (res?.meta?.success && res?.data) {
+      setActiveRujukan(res.data);
+      setIsTiketModalOpen(true);
+    }
+  }
 
   useEffect(() => {
     Promise.all([getDaftarBalita(), getPendingQueueCount()]).then(([list, count]) => {
@@ -441,11 +461,18 @@ export default function PenimbanganPage() {
       {hasil && (
         <HasilEvaluasiPanel
           hasil={hasil}
-          onTerbitkanRujukan={() =>
-            navigate(`/kader/rujukan?penimbangan_id=${hasil.penimbangan.penimbangan_id}`)
-          }
+          onTerbitkanRujukan={handleTerbitkanRujukan}
         />
       )}
+
+      <TiketRujukanModal
+        isOpen={isTiketModalOpen}
+        onClose={() => setIsTiketModalOpen(false)}
+        rujukan={activeRujukan}
+        balita={hasil?.balita}
+        penimbangan={hasil?.penimbangan}
+        onStatusUpdated={(updated) => setActiveRujukan(updated)}
+      />
     </div>
   );
 }

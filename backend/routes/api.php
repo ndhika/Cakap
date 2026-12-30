@@ -4,6 +4,7 @@ use App\Modules\Audit\Controllers\AuditController;
 use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Auth\Controllers\KaderController;
 use App\Modules\Penimbangan\Controllers\SyncController;
+use App\Modules\Rujukan\Controllers\RujukanShareController;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -34,10 +35,10 @@ Route::post('/ibu/otp/verify', static fn () => $stubResponse('POST /api/ibu/otp/
 Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) {
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('role:kader,bidan');
 
-    Route::middleware('role:kader')->group(static function () use ($stubResponse) {
+    Route::middleware('role:kader')->group(static function () {
         Route::get('/sync/pull', [SyncController::class, 'pull']);
         Route::post('/sync/push', [SyncController::class, 'push']);
-        Route::post('/rujukan/{id}/share', static fn (Request $request, string $id) => $stubResponse("POST /api/rujukan/{$id}/share"));
+        Route::post('/rujukan/{id}/share', RujukanShareController::class);
     });
 
     Route::middleware('role:bidan')->group(static function () use ($stubResponse) {
