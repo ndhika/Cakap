@@ -189,9 +189,9 @@ class AuthRbacTest extends TestCase
         $this->app['auth']->forgetGuards();
         $this->withHeader('Authorization', "Bearer {$bidanToken}")
             ->getJson('/api/audit')
-            ->assertStatus(501)
+            ->assertStatus(200)
             ->assertJson([
-                'meta' => ['code' => 'ENDPOINT_NOT_IMPLEMENTED'],
+                'meta' => ['code' => 'AUDIT_LOGS_LOADED'],
             ]);
     }
 

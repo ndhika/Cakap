@@ -27,7 +27,7 @@ const BIDAN_NAV = [
   { to: '/bidan/rujukan', label: 'Antrean rujukan', icon: iconListBrand },
   { to: '/bidan/riwayat', label: 'Riwayat balita', icon: iconChartInk },
   { to: '/bidan/skdn', label: 'Rekap SKDN', icon: iconFileInk },
-  { to: '/bidan/kader', label: 'Akun & audit', icon: iconShieldInk },
+  { to: '/bidan/kelola', label: 'Akun & audit', icon: iconShieldInk },
 ];
 
 const KADER_NAV = [
@@ -51,9 +51,13 @@ const BIDAN_PAGE_META = {
     title: 'Rekap SKDN',
     subtitle: 'Agregat cakupan bulanan S, K, D, N tanpa paparan data pribadi',
   },
+  '/bidan/kelola': {
+    title: 'Akun kader & jejak audit',
+    subtitle: 'Kelola akses akun kader binaan dan pantau perubahan penting',
+  },
   '/bidan/kader': {
-    title: 'Akun & audit',
-    subtitle: 'Kelola akun kader posyandu dan jejak audit perubahan penting',
+    title: 'Akun kader & jejak audit',
+    subtitle: 'Kelola akses akun kader binaan dan pantau perubahan penting',
   },
   '/bidan/audit': {
     title: 'Jejak audit',
