@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Auth\Controllers\AuthController;
+use App\Modules\Penimbangan\Controllers\SyncController;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -23,25 +25,30 @@ Route::get('/health', static function () {
     );
 });
 
-Route::post('/auth/login', static fn () => $stubResponse('POST /api/auth/login'));
+Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/ibu/otp/request', static fn () => $stubResponse('POST /api/ibu/otp/request'));
 Route::post('/ibu/otp/verify', static fn () => $stubResponse('POST /api/ibu/otp/verify'));
 
 Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) {
-    Route::post('/auth/logout', static fn () => $stubResponse('POST /api/auth/logout'));
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('role:kader,bidan');
 
-    Route::get('/sync/pull', static fn () => $stubResponse('GET /api/sync/pull'));
-    Route::post('/sync/push', static fn () => $stubResponse('POST /api/sync/push'));
+    Route::middleware('role:kader')->group(static function () use ($stubResponse) {
+        Route::get('/sync/pull', [SyncController::class, 'pull']);
+        Route::post('/sync/push', static fn () => $stubResponse('POST /api/sync/push'));
+        Route::post('/rujukan/{id}/share', static fn (Request $request, string $id) => $stubResponse("POST /api/rujukan/{$id}/share"));
+    });
 
-    Route::get('/rujukan', static fn () => $stubResponse('GET /api/rujukan'));
-    Route::post('/rujukan/{id}/share', static fn (Request $request, string $id) => $stubResponse("POST /api/rujukan/{$id}/share"));
-    Route::patch('/rujukan/{id}/tindak-lanjut', static fn (Request $request, string $id) => $stubResponse("PATCH /api/rujukan/{$id}/tindak-lanjut"));
+    Route::middleware('role:bidan')->group(static function () use ($stubResponse) {
+        Route::patch('/rujukan/{id}/tindak-lanjut', static fn (Request $request, string $id) => $stubResponse("PATCH /api/rujukan/{$id}/tindak-lanjut"));
+        Route::get('/kader', static fn () => $stubResponse('GET /api/kader'));
+        Route::post('/kader', static fn () => $stubResponse('POST /api/kader'));
+        Route::patch('/kader/{id}', static fn (Request $request, string $id) => $stubResponse("PATCH /api/kader/{$id}"));
+        Route::get('/audit', static fn () => $stubResponse('GET /api/audit'));
+    });
 
-    Route::get('/balita/{id}/riwayat', static fn (Request $request, string $id) => $stubResponse("GET /api/balita/{$id}/riwayat"));
-    Route::post('/skdn/export', static fn () => $stubResponse('POST /api/skdn/export'));
-
-    Route::get('/kader', static fn () => $stubResponse('GET /api/kader'));
-    Route::post('/kader', static fn () => $stubResponse('POST /api/kader'));
-    Route::patch('/kader/{id}', static fn (Request $request, string $id) => $stubResponse("PATCH /api/kader/{$id}"));
-    Route::get('/audit', static fn () => $stubResponse('GET /api/audit'));
+    Route::middleware('role:kader,bidan')->group(static function () use ($stubResponse) {
+        Route::get('/rujukan', static fn () => $stubResponse('GET /api/rujukan'));
+        Route::get('/balita/{id}/riwayat', static fn (Request $request, string $id) => $stubResponse("GET /api/balita/{$id}/riwayat"));
+        Route::post('/skdn/export', static fn () => $stubResponse('POST /api/skdn/export'));
+    });
 });

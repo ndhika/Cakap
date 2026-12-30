@@ -1,17 +1,5 @@
 import { db } from './dexie';
-
-export function createLocalMeta({ success, code, message, data = null }) {
-  return {
-    success,
-    meta: {
-      code,
-      message,
-      level: success ? 'info' : 'error',
-      timestamp: new Date().toISOString(),
-    },
-    data,
-  };
-}
+export { createLocalMeta } from '../services/api.js';
 
 export async function enqueueSyncItem({ entityType, entityUuid, action = 'CREATE', payload }) {
   return db.sync_queue.add({

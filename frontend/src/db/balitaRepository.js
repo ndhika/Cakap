@@ -15,6 +15,7 @@ export async function daftarkanBalitaOffline(input) {
   if (!namaBalita || namaBalita.length > 80) {
     return createLocalMeta({
       success: false,
+      level: 'error',
       code: 'VALIDATION_ERROR',
       message: 'Nama balita wajib diisi (1–80 karakter).',
     });
@@ -23,6 +24,7 @@ export async function daftarkanBalitaOffline(input) {
   if (!tanggalLahir || tanggalLahir > getTodayIsoDate()) {
     return createLocalMeta({
       success: false,
+      level: 'error',
       code: 'INVALID_BIRTH_DATE',
       message: 'Tanggal lahir tidak boleh melebihi hari ini.',
     });
@@ -31,6 +33,7 @@ export async function daftarkanBalitaOffline(input) {
   if (!namaWali || namaWali.length > 80) {
     return createLocalMeta({
       success: false,
+      level: 'error',
       code: 'VALIDATION_ERROR',
       message: 'Nama wali wajib diisi (1–80 karakter).',
     });
@@ -39,6 +42,7 @@ export async function daftarkanBalitaOffline(input) {
   if (telepon && !/^(08|628)\d{8,18}$/.test(telepon)) {
     return createLocalMeta({
       success: false,
+      level: 'error',
       code: 'INVALID_PHONE_FORMAT',
       message: 'Nomor telepon harus 10–20 digit dengan awalan 08 atau 628.',
     });
