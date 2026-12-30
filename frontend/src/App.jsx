@@ -18,6 +18,7 @@ import iconScaleWhite from './assets/figma/icon-scale-white.svg';
 import iconShieldBrand from './assets/figma/icon-shield-brand.svg';
 import AlertBanner from './components/AlertBanner.jsx';
 import AppLayout from './components/AppLayout.jsx';
+import SyncStatusBar from './components/SyncStatusBar.jsx';
 import BidanKelolaPage from './pages/BidanKelolaPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
@@ -29,6 +30,7 @@ import {
   getStoredUser,
   isAuthenticated,
 } from './services/auth.js';
+import { getPendingSyncItems } from './services/syncWorker.js';
 
 /**
  * Penjaga rute berbasis sesi lokal (cakap_token & cakap_user).
@@ -227,6 +229,126 @@ function KaderTimbangPage() {
   );
 }
 
+function KaderSinkronPage() {
+  const {
+    isOnline,
+    queueCount,
+    syncState,
+    cacheRefreshTick,
+    onSyncRequest,
+    isSyncing,
+  } = useOutletContext();
+  const [pendingItems, setPendingItems] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    getPendingSyncItems()
+      .then((items) => {
+        if (active) setPendingItems(items);
+      })
+      .catch(() => {
+        if (active) setPendingItems([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [cacheRefreshTick, queueCount]);
+
+  const ENTITY_LABELS = {
+    wali: 'Data Wali',
+    balita: 'Profil Balita',
+    persetujuan: 'Persetujuan Wali',
+    penimbangan: 'Penimbangan',
+    rujukan: 'Tiket Rujukan',
+  };
+
+  return (
+    <div className="space-y-4">
+      <SyncStatusBar
+        variant="panel"
+        isOnline={isOnline}
+        isSyncing={isSyncing}
+        pendingCount={queueCount}
+        lastSyncedAt={syncState?.lastSyncedAt}
+        onSyncNow={onSyncRequest}
+      />
+
+      <section className="grid grid-cols-3 gap-2.5 md:gap-4">
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
+          <p className="font-display text-[24px] leading-tight font-extrabold text-[#1e7b46]">
+            {syncState?.lastStats?.pushed ?? 0}
+          </p>
+          <p className="mt-1 text-[12px] font-medium text-[#5f6f6c]">
+            Berhasil dikirim
+          </p>
+        </div>
+
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
+          <p className="font-display text-[24px] leading-tight font-extrabold text-[#1d5fa8]">
+            {syncState?.lastStats?.ticketUpdates ?? 0}
+          </p>
+          <p className="mt-1 text-[12px] font-medium text-[#5f6f6c]">
+            Tiket diperbarui
+          </p>
+        </div>
+
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
+          <p className="font-display text-[24px] leading-tight font-extrabold text-[#8f5b00]">
+            {queueCount}
+          </p>
+          <p className="mt-1 text-[12px] font-medium text-[#5f6f6c]">
+            Menunggu
+          </p>
+        </div>
+      </section>
+
+      <section className="rounded-[16px] border border-[#dde5e3] bg-white p-4 md:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display text-[16px] font-bold text-[#12211f]">
+            Antrean sinkronisasi ({pendingItems.length})
+          </h2>
+          <span className="text-[12px] text-[#5f6f6c]">
+            Urutan induk-anak otomatis
+          </span>
+        </div>
+
+        {pendingItems.length === 0 ? (
+          <p className="mt-3 rounded-[12px] bg-[#f5f8f7] px-3.5 py-3 text-[13px] text-[#5f6f6c]">
+            Tidak ada antrean tertunda. Semua catatan luring sudah tersimpan di
+            server.
+          </p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {pendingItems.slice(0, 20).map((item) => (
+              <li
+                key={`${item.collection}-${item.entity_uuid}`}
+                className="flex items-center justify-between gap-3 rounded-[12px] border border-[#dde5e3] bg-[#f5f8f7] px-3.5 py-2.5"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-[14px] font-semibold text-[#12211f]">
+                    {ENTITY_LABELS[item.collection] || item.collection}
+                  </p>
+                  <p className="truncate font-mono text-[11px] text-[#5f6f6c]">
+                    UUID: {item.entity_uuid.slice(0, 13)}…
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#fdf1d8] px-2.5 py-1 text-[11px] font-bold text-[#8f5b00]">
+                  Menunggu
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p className="mt-3 text-[12px] text-[#5f6f6c]">
+          Kode unik (UUID) tiap data mencegah duplikasi saat koneksi putus di
+          tengah pengiriman.
+        </p>
+      </section>
+    </div>
+  );
+}
+
 function ModulePlaceholderPage({ badge, title, description }) {
   return (
     <section className="rounded-[16px] border border-[#dde5e3] bg-white p-5">
@@ -397,7 +519,7 @@ export default function App() {
               />
             }
           />
-          <Route path="sinkron" element={<KaderTimbangPage />} />
+          <Route path="sinkron" element={<KaderSinkronPage />} />
         </Route>
 
         <Route

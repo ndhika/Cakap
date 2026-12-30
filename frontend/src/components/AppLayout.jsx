@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import iconChartInk from '../assets/figma/icon-chart-ink.svg';
 import iconFileInk from '../assets/figma/icon-file-ink.svg';
@@ -8,20 +8,22 @@ import iconListBrand from '../assets/figma/icon-list-brand.svg';
 import iconScaleBrand from '../assets/figma/icon-scale-brand.svg';
 import iconScaleWhite from '../assets/figma/icon-scale-white.svg';
 import iconShieldInk from '../assets/figma/icon-shield-ink.svg';
-import iconSyncWarn from '../assets/figma/icon-sync-warn.svg';
 import iconSync from '../assets/figma/icon-sync.svg';
 import iconUsers from '../assets/figma/icon-users.svg';
-import iconWifioff from '../assets/figma/icon-wifioff.svg';
-import { getPendingQueueCount } from '../db/dexie.js';
-import { createLocalMeta } from '../services/api.js';
 import {
   checkStandarCacheStatus,
   getStoredUser,
   logoutSession,
-  normalizeApiError,
-  syncPullForKader,
 } from '../services/auth.js';
+import {
+  getSyncState,
+  refreshSyncState,
+  startAutoSyncWorker,
+  subscribeSyncState,
+  syncNow,
+} from '../services/syncWorker.js';
 import AlertBanner from './AlertBanner.jsx';
+import SyncStatusBar from './SyncStatusBar.jsx';
 
 const BIDAN_NAV = [
   { to: '/bidan/rujukan', label: 'Antrean rujukan', icon: iconListBrand },
@@ -95,11 +97,7 @@ export default function AppLayout() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState(() => getStoredUser());
-  const [isOnline, setIsOnline] = useState(
-    typeof navigator !== 'undefined' ? navigator.onLine : true,
-  );
-  const [queueCount, setQueueCount] = useState(0);
-  const [isSyncing, setIsSyncing] = useState(false);
+  const [syncState, setSyncState] = useState(() => getSyncState());
   const [toastEnvelope, setToastEnvelope] = useState(
     () => location.state?.toast || null,
   );
@@ -107,15 +105,15 @@ export default function AppLayout() {
     () => location.state?.syncNotice || null,
   );
   const [cacheRefreshTick, setCacheRefreshTick] = useState(0);
+  const lastHandledResultRef = useRef(null);
+
+  const isOnline = syncState.isOnline;
+  const queueCount = syncState.pendingCount;
+  const isSyncing = syncState.isSyncing;
 
   const refreshLocalState = useCallback(async () => {
     setUser(getStoredUser());
-    try {
-      const pending = await getPendingQueueCount();
-      setQueueCount(pending);
-    } catch {
-      setQueueCount(0);
-    }
+    await refreshSyncState();
 
     const currentUser = getStoredUser();
     if (currentUser?.peran === 'kader') {
@@ -140,49 +138,59 @@ export default function AppLayout() {
   }, [location.state]);
 
   useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
+    const unsubscribe = subscribeSyncState((nextState) => {
+      setSyncState(nextState);
+      setUser(getStoredUser());
 
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
+      const res = nextState.lastResult;
+      const code = res?.meta?.code;
+      if (
+        res &&
+        res !== lastHandledResultRef.current &&
+        (code === 'SYNC_PUSH_COMPLETED' ||
+          code === 'OFFLINE_QUEUE_PENDING' ||
+          res.meta?.success === false)
+      ) {
+        lastHandledResultRef.current = res;
+        if (code === 'SYNC_PUSH_COMPLETED') {
+          setToastEnvelope(res);
+          setCacheRefreshTick((prev) => prev + 1);
+        } else if (res.meta?.success === false) {
+          setToastEnvelope(res);
+        }
+      }
+    });
+
+    const currentUser = getStoredUser();
+    let stopWorker = null;
+    if (currentUser?.peran === 'kader') {
+      stopWorker = startAutoSyncWorker();
+    } else {
+      refreshSyncState();
+    }
+
     refreshLocalState();
 
     return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
+      unsubscribe();
+      if (stopWorker) stopWorker();
     };
   }, [refreshLocalState]);
 
   async function handleManualSync() {
-    if (!isOnline) {
-      setToastEnvelope(
-        createLocalMeta({
-          success: true,
-          level: 'warning',
-          code: 'NETWORK_OFFLINE',
-          message:
-            'Perangkat sedang offline. Data akan disinkronkan otomatis saat koneksi internet kembali tersedia.',
-        }),
-      );
-      return;
+    const result = await syncNow({ trigger: 'manual', pullWhenEmpty: true });
+    lastHandledResultRef.current = result;
+    setToastEnvelope(result);
+    if (result?.meta?.code === 'STANDAR_CACHE_EMPTY') {
+      setCacheWarning(result);
+    } else if (
+      result?.meta?.code === 'SYNC_PUSH_COMPLETED' ||
+      result?.meta?.code === 'SYNC_PULL_SUCCESS'
+    ) {
+      setCacheWarning(null);
     }
-
-    setIsSyncing(true);
-    try {
-      const result = await syncPullForKader();
-      setToastEnvelope(result);
-      if (result.meta.code === 'STANDAR_CACHE_EMPTY') {
-        setCacheWarning(result);
-      } else {
-        setCacheWarning(null);
-      }
-      await refreshLocalState();
-      setCacheRefreshTick((prev) => prev + 1);
-    } catch (err) {
-      setToastEnvelope(normalizeApiError(err));
-    } finally {
-      setIsSyncing(false);
-    }
+    await refreshLocalState();
+    setCacheRefreshTick((prev) => prev + 1);
   }
 
   async function handleLogout() {
@@ -197,6 +205,7 @@ export default function AppLayout() {
     user,
     isOnline,
     queueCount,
+    syncState,
     cacheRefreshTick,
     refreshLocalState,
     onSyncRequest: handleManualSync,
@@ -302,18 +311,20 @@ export default function AppLayout() {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                {!isOnline && (
-                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] bg-[#fdf1d8] px-3 py-1 text-[13px] font-semibold text-[#8f5b00]">
-                    <img
-                      src={iconWifioff}
-                      alt=""
-                      width="16"
-                      height="16"
-                      className="h-4 w-4 shrink-0"
-                    />
-                    <span>Offline</span>
-                  </span>
-                )}
+                <span
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold ${
+                    isOnline
+                      ? 'bg-[#e3f4ea] text-[#1e7b46]'
+                      : 'bg-[#fdf1d8] text-[#8f5b00]'
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      isOnline ? 'bg-[#1e7b46]' : 'bg-[#8f5b00]'
+                    }`}
+                  />
+                  {isOnline ? 'DARING' : 'LURING'}
+                </span>
 
                 <button
                   type="button"
@@ -368,24 +379,9 @@ export default function AppLayout() {
     );
   }
 
-  // Layout Kader responsif 3-tahap:
-  // Ponsel (< md): header ringkas + bottom tab bar dengan tombol Timbang
-  // Tablet (md - < lg): kontainer adaptif max-w-3xl + bottom tab bar rapi
-  // Laptop/Desktop (lg+): sidebar kiri 240px + ruang kerja lapang max-w-5xl
   const posyanduLabel =
     user?.posyandu_nama ||
     (user?.posyandu_id ? `Posyandu #${user.posyandu_id}` : 'Posyandu');
-
-  const syncNeedsAttention = !isOnline || queueCount > 0;
-  const syncLabel = isSyncing
-    ? 'Menyinkronkan...'
-    : !isOnline
-      ? queueCount > 0
-        ? `Offline (${queueCount})`
-        : 'Offline'
-      : queueCount > 0
-        ? `${queueCount} belum sinkron`
-        : 'Sinkronisasi';
 
   return (
     <div className="flex min-h-screen bg-[#f5f8f7] text-[#12211f]">
@@ -470,7 +466,7 @@ export default function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col pb-[88px] lg:pb-0">
         <header className="sticky top-0 z-20 border-b border-[#dde5e3] bg-white">
-          <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3 lg:max-w-5xl lg:px-6">
+          <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2.5 px-4 py-3 lg:max-w-5xl lg:px-6">
             <div className="min-w-0">
               <p className="truncate text-[13px] font-medium text-[#5f6f6c]">
                 {posyanduLabel} &middot; {formatTodayIndonesian()}
@@ -480,27 +476,14 @@ export default function AppLayout() {
               </h1>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={handleManualSync}
-                disabled={isSyncing}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-semibold transition disabled:opacity-60 ${
-                  syncNeedsAttention
-                    ? 'border-[#f2a93b]/70 bg-[#fdf1d8] text-[#8f5b00] hover:bg-[#f2a93b]/25'
-                    : 'border-[#dde5e3] bg-[#f5f8f7] text-[#3a4a47] hover:border-[#0b6b63] hover:text-[#0b6b63]'
-                }`}
-                title="Perbarui dan sinkronkan data perangkat"
-              >
-                <img
-                  src={syncNeedsAttention ? iconSyncWarn : iconSync}
-                  alt=""
-                  width="16"
-                  height="16"
-                  className="h-4 w-4 shrink-0"
-                />
-                <span>{syncLabel}</span>
-              </button>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <SyncStatusBar
+                isOnline={isOnline}
+                isSyncing={isSyncing}
+                pendingCount={queueCount}
+                lastSyncedAt={syncState.lastSyncedAt}
+                onSyncNow={handleManualSync}
+              />
 
               <button
                 type="button"

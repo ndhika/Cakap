@@ -9,6 +9,7 @@ import {
 } from '../db/penimbanganRepository';
 import { getPendingQueueCount } from '../db/dexie';
 import { hitungUmurBulan } from '../engine/antropometri';
+import { subscribeSyncState } from '../services/syncWorker.js';
 
 const INPUT_CLASS =
   'w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-900 shadow-[0_1px_2px_rgba(0,0,0,0.03)] placeholder:text-slate-400 focus:border-[#0d635d] focus:outline-none focus:ring-2 focus:ring-[#0d635d]/15';
@@ -222,6 +223,11 @@ export default function PenimbanganPage() {
       setBalitaList(list);
       setQueueCount(count);
     });
+
+    const unsubscribe = subscribeSyncState((syncState) => {
+      setQueueCount(syncState.pendingCount);
+    });
+    return unsubscribe;
   }, []);
 
   const filteredBalita = useMemo(() => {
