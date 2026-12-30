@@ -94,45 +94,42 @@ function KaderTimbangPage() {
 
   return (
     <div className="space-y-4">
-      {/* 3 Stat Cards sesuai Figma HF / M02 */}
-      <section className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-3.5">
+      {/* 3 Ringkasan Statistik */}
+      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 md:gap-4">
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
           <p className="font-display text-[24px] leading-tight font-extrabold text-[#12211f]">
             {summary ? `${summary.penimbangan}/${summary.balita}` : '-'}
           </p>
-          <p className="mt-1.5 text-[12px] font-medium text-[#5f6f6c]">
-            Riwayat/Balita
+          <p className="mt-1.5 text-[13px] font-medium text-[#5f6f6c]">
+            Riwayat / Balita
           </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-3.5">
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
           <p className="font-display text-[24px] leading-tight font-extrabold text-[#b3261e]">
             {summary?.rujukan ?? '-'}
           </p>
-          <p className="mt-1.5 text-[12px] font-medium text-[#5f6f6c]">
+          <p className="mt-1.5 text-[13px] font-medium text-[#5f6f6c]">
             Perlu rujukan
           </p>
         </div>
 
-        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-3.5">
+        <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
           <p className="font-display text-[24px] leading-tight font-extrabold text-[#8f5b00]">
             {summary?.sync_queue ?? '-'}
           </p>
-          <p className="mt-1.5 text-[12px] font-medium text-[#5f6f6c]">
+          <p className="mt-1.5 text-[13px] font-medium text-[#5f6f6c]">
             Antre sinkron
           </p>
         </div>
       </section>
 
-      {/* Kartu Ringkasan Cache Luring IndexedDB */}
-      <section className="rounded-[16px] border border-[#dde5e3] bg-white p-4">
-        <div className="flex items-start justify-between gap-3">
+      {/* Kartu Ringkasan Penyimpanan Perangkat */}
+      <section className="rounded-[16px] border border-[#dde5e3] bg-white p-4 md:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="inline-block rounded-full bg-[#e6f4f2] px-2.5 py-1 text-[12px] font-semibold text-[#0b6b63]">
-              Meja Timbang · Cache Luring
-            </span>
-            <h2 className="font-display mt-2 text-[18px] font-bold text-[#12211f]">
-              Kesiapan IndexedDB (Permenkes 2/2020)
+            <h2 className="font-display text-[18px] font-bold text-[#12211f]">
+              Kesiapan data di perangkat (Permenkes 2/2020)
             </h2>
             <p className="mt-1 text-[13px] text-[#5f6f6c]">
               {user?.last_synced_at
@@ -142,7 +139,7 @@ function KaderTimbangPage() {
           </div>
         </div>
 
-        <dl className="mt-4 grid grid-cols-2 gap-2.5">
+        <dl className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3">
           {[
             ['Standar PMK 2/2020', summary?.standar_antropometri ?? '-'],
             ['Balita Posyandu', summary?.balita ?? '-'],
@@ -151,7 +148,7 @@ function KaderTimbangPage() {
           ].map(([label, value]) => (
             <div
               key={label}
-              className="rounded-[12px] border border-[#dde5e3] bg-[#f5f8f7] px-3.5 py-2.5"
+              className="rounded-[12px] border border-[#dde5e3] bg-[#f5f8f7] px-3.5 py-3"
             >
               <dt className="text-[12px] font-medium text-[#5f6f6c]">
                 {label}
@@ -163,33 +160,51 @@ function KaderTimbangPage() {
           ))}
         </dl>
 
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-5 flex flex-col gap-2.5 md:flex-row md:items-center">
           <button
             type="button"
             onClick={onSyncRequest}
             disabled={isSyncing || !isOnline}
-            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#0b6b63] px-4 text-[15px] font-semibold text-white transition hover:bg-[#0f8077] disabled:opacity-60"
+            className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#0b6b63] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0f8077] disabled:opacity-60 md:w-auto"
           >
-            <img src={iconScaleWhite} alt="" className="h-5 w-5" />
+            <img
+              src={iconScaleWhite}
+              alt=""
+              width="20"
+              height="20"
+              className="h-5 w-5"
+            />
             <span>
-              {isSyncing ? 'Menyinkronkan...' : 'Perbarui Cache Posyandu'}
+              {isSyncing ? 'Menyinkronkan...' : 'Perbarui data posyandu'}
             </span>
           </button>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:flex">
             <Link
               to="/kader/balita/baru"
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border-[1.5px] border-[#0b6b63] bg-white px-3 text-[14px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border-[1.5px] border-[#0b6b63] bg-white px-4 text-[14px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
             >
-              <img src={iconPlusBrand} alt="" className="h-5 w-5" />
+              <img
+                src={iconPlusBrand}
+                alt=""
+                width="20"
+                height="20"
+                className="h-5 w-5"
+              />
               <span>Daftarkan balita</span>
             </Link>
 
             <Link
               to="/kader/skdn"
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border-[1.5px] border-[#0b6b63] bg-white px-3 text-[14px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[12px] border-[1.5px] border-[#0b6b63] bg-white px-4 text-[14px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
             >
-              <img src={iconChartBrand} alt="" className="h-5 w-5" />
+              <img
+                src={iconChartBrand}
+                alt=""
+                width="20"
+                height="20"
+                className="h-5 w-5"
+              />
               <span>Rekap SKDN</span>
             </Link>
           </div>
@@ -202,8 +217,8 @@ function KaderTimbangPage() {
           level: 'info',
           code: isOnline ? 'OFFLINE_READY' : 'OFFLINE_SESSION_ACTIVE',
           message: isOnline
-            ? 'Sesi lokal dan cache IndexedDB siap digunakan meski koneksi internet terputus.'
-            : 'Anda sedang beroperasi dalam mode luring menggunakan sesi dan cache IndexedDB lokal.',
+            ? 'Sesi dan data lokal siap digunakan meski koneksi internet terputus.'
+            : 'Anda sedang bekerja tanpa sinyal menggunakan data yang tersimpan di perangkat.',
         })}
       />
     </div>
@@ -232,15 +247,15 @@ function ModulePlaceholderPage({ badge, title, description }) {
  */
 function PortalIbuPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] sm:justify-center sm:px-4 sm:py-8">
-      <div className="flex min-h-screen w-full flex-col bg-[#f5f8f7] sm:min-h-0 sm:max-w-[400px] sm:overflow-hidden sm:rounded-[28px] sm:border sm:border-[#dde5e3] sm:shadow-[0_14px_40px_rgba(18,33,31,0.08)]">
-        <header className="flex min-h-[64px] items-center gap-3 border-b border-[#dde5e3] bg-white px-4">
+    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] md:justify-center md:px-6 md:py-10">
+      <div className="flex min-h-screen w-full flex-col bg-[#f5f8f7] md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#dde5e3] md:bg-white md:shadow-[0_14px_36px_rgba(18,33,31,0.07)]">
+        <header className="flex min-h-[64px] items-center gap-3 border-b border-[#dde5e3] bg-white px-4 md:px-6">
           <Link
             to="/login"
             aria-label="Kembali ke login petugas"
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] transition hover:bg-[#e6f4f2]"
           >
-            <img src={iconBack} alt="" className="h-6 w-6" />
+            <img src={iconBack} alt="" width="24" height="24" className="h-6 w-6" />
           </Link>
           <h1 className="font-display text-[18px] font-bold text-[#12211f]">
             Masuk ibu balita
@@ -252,17 +267,23 @@ function PortalIbuPage() {
             src={ibuDekor1}
             alt=""
             aria-hidden="true"
+            width="92"
+            height="92"
             className="pointer-events-none absolute top-3 right-3 h-[92px] w-[92px] select-none"
           />
           <img
             src={ibuDekor2}
             alt=""
             aria-hidden="true"
+            width="80"
+            height="80"
             className="pointer-events-none absolute top-0 left-2 h-[80px] w-[80px] select-none"
           />
           <img
             src={iconShieldBrand}
             alt=""
+            width="48"
+            height="48"
             className="relative z-10 mx-auto h-12 w-12"
           />
           <p className="relative z-10 mt-4 text-[14px] font-semibold text-[#3a4a47]">
@@ -270,7 +291,7 @@ function PortalIbuPage() {
           </p>
         </div>
 
-        <main className="flex-1 space-y-4 bg-[#f5f8f7] px-4 py-5">
+        <main className="flex-1 space-y-4 bg-[#f5f8f7] px-4 py-5 md:bg-white md:px-6 md:py-6">
           <div>
             <label
               htmlFor="ibu-telepon"
@@ -283,14 +304,17 @@ function PortalIbuPage() {
                 src={iconChat}
                 alt=""
                 aria-hidden="true"
+                width="20"
+                height="20"
                 className="pointer-events-none absolute left-3.5 h-5 w-5"
               />
               <input
                 id="ibu-telepon"
                 type="tel"
+                inputMode="numeric"
                 disabled
-                placeholder="0812 0000 0001"
-                className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white pr-3.5 pl-10 text-[15px] text-[#12211f] disabled:opacity-75"
+                placeholder="Masukkan nomor HP wali (segera tersedia)"
+                className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white pr-3.5 pl-10 text-base text-[#12211f] disabled:bg-[#f5f8f7] disabled:opacity-75"
               />
             </div>
           </div>
@@ -299,17 +323,19 @@ function PortalIbuPage() {
             response={createLocalMeta({
               success: true,
               level: 'info',
-              code: 'PORTAL_IBU_READY',
+              code: 'PORTAL_IBU_COMING_SOON',
               message:
-                'Rute Portal KMS Ibu tersedia di cache luring dan siap dihubungkan dengan verifikasi OTP WhatsApp.',
+                'Verifikasi OTP WhatsApp untuk Portal Ibu sedang disiapkan dan akan segera aktif.',
             })}
           />
 
-          <div className="flex items-center gap-3 rounded-[16px] border border-[#1d5fa8] bg-[#e1edfa] px-3.5 py-3.5">
+          <div className="flex items-center gap-3 rounded-[14px] border border-[#1d5fa8]/35 bg-[#e1edfa] px-3.5 py-3.5">
             <img
               src={iconLockInfo}
               alt=""
               aria-hidden="true"
+              width="20"
+              height="20"
               className="h-5 w-5 shrink-0"
             />
             <p className="text-[13px] font-medium text-[#3a4a47]">

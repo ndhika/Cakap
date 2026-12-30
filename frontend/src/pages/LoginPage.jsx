@@ -79,7 +79,7 @@ export default function LoginPage() {
           level: 'warning',
           code: 'NETWORK_OFFLINE',
           message:
-            'Perangkat sedang luring. Masuk pertama kali memerlukan koneksi internet untuk mengunduh data posyandu.',
+            'Perangkat sedang offline. Masuk pertama kali memerlukan koneksi internet untuk mengunduh data posyandu.',
         }),
       );
       return;
@@ -116,78 +116,84 @@ export default function LoginPage() {
         level: 'warning',
         code: 'NETWORK_OFFLINE',
         message:
-          'Mode luring aktif. Jika belum pernah masuk di perangkat ini, aktifkan koneksi internet untuk login pertama.',
+          'Perangkat sedang offline. Aktifkan internet jika ini pertama kali Anda masuk di perangkat ini.',
       })
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] sm:justify-center sm:px-4 sm:py-8">
-      <div className="flex min-h-screen w-full flex-col bg-white sm:min-h-0 sm:max-w-[400px] sm:overflow-hidden sm:rounded-[28px] sm:border sm:border-[#dde5e3] sm:shadow-[0_14px_40px_rgba(18,33,31,0.08)]">
-        {/* Hero sesuai Figma HF / M01 Login Kader (3:48) */}
-        <header className="relative h-[292px] shrink-0 overflow-hidden bg-[#0b6b63] px-6 pt-5 pb-12 text-white">
+    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] md:justify-center md:px-6 md:py-10">
+      <div className="flex min-h-screen w-full flex-col bg-white md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#dde5e3] md:shadow-[0_14px_36px_rgba(18,33,31,0.07)] lg:grid lg:max-w-[880px] lg:grid-cols-12">
+        {/* Panel Brand: hero atas di ponsel/tablet, panel kiri di laptop/desktop */}
+        <header className="relative shrink-0 overflow-hidden bg-[#0b6b63] px-6 pt-8 pb-14 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:px-8 lg:py-10">
           <img
             src={loginDekor1}
             alt=""
             aria-hidden="true"
+            width="140"
+            height="140"
             className="pointer-events-none absolute -top-[10px] -right-[10px] h-[140px] w-[140px] select-none"
           />
           <img
             src={loginDekor2}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-[180px] -left-[50px] h-[180px] w-[180px] select-none"
+            width="180"
+            height="180"
+            className="pointer-events-none absolute top-[170px] -left-[50px] h-[180px] w-[180px] select-none lg:top-auto lg:-bottom-[40px]"
           />
           <img
             src={loginDekor3}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-[190px] -right-[35px] h-[120px] w-[120px] select-none"
+            width="120"
+            height="120"
+            className="pointer-events-none absolute top-[185px] -right-[35px] h-[120px] w-[120px] select-none lg:top-auto lg:right-[-25px] lg:bottom-[32px]"
           />
 
-          <div className="relative z-10 flex items-center justify-end">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                isOnline
-                  ? 'bg-white/15 text-white ring-1 ring-white/25'
-                  : 'bg-[#fdf1d8] text-[#8f5b00]'
-              }`}
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  isOnline ? 'bg-[#e3f4ea]' : 'bg-[#8f5b00]'
-                }`}
-              />
-              {isOnline ? 'DARING' : 'LURING'}
-            </span>
-          </div>
-
-          <div className="relative z-10 mt-7">
-            <div className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-white shadow-xs">
+          <div className="relative z-10">
+            <div className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-white">
               <img
                 src={iconScaleBrand}
                 alt="Logo CAKAP"
+                width="28"
+                height="28"
                 className="h-7 w-7"
               />
             </div>
 
-            <h1 className="font-display mt-3 text-[32px] leading-tight font-extrabold tracking-tight text-white">
+            <h1 className="font-display mt-4 text-[30px] leading-tight font-extrabold tracking-tight text-white lg:text-[34px]">
               CAKAP
             </h1>
-            <p className="mt-1.5 max-w-[260px] text-[15px] leading-[1.35] font-normal text-white/95">
+            <p className="mt-2 max-w-[280px] text-[15px] leading-[1.45] font-normal text-white/95">
               Catat timbangan balita, tandai yang perlu dirujuk. Tuntas di satu
               layar.
             </p>
           </div>
+
+          <div className="relative z-10 mt-10 hidden items-start gap-3 rounded-[14px] bg-white/12 px-4 py-3.5 lg:flex">
+            <img
+              src={iconWifioff}
+              alt=""
+              aria-hidden="true"
+              width="20"
+              height="20"
+              className="mt-0.5 h-5 w-5 shrink-0 brightness-0 invert"
+            />
+            <p className="text-[13px] leading-[1.45] text-white/95">
+              Setelah masuk pertama, aplikasi tetap dapat dipakai tanpa sinyal
+              di meja posyandu.
+            </p>
+          </div>
         </header>
 
-        {/* Sheet Form Putih tumpang tindih rounded-t-[28px] */}
-        <main className="relative z-10 -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-white px-6 pt-7 pb-8">
-          <h2 className="font-display text-[20px] leading-snug font-bold text-[#12211f]">
+        {/* Sheet Form Putih */}
+        <main className="relative z-10 -mt-7 flex flex-1 flex-col justify-center rounded-t-[28px] bg-white px-6 pt-7 pb-8 md:px-8 lg:col-span-7 lg:mt-0 lg:rounded-none lg:px-10 lg:py-10">
+          <h2 className="font-display text-[20px] leading-snug font-bold text-[#12211f] lg:text-[22px]">
             Masuk sebagai kader / bidan
           </h2>
 
           {(offlineBanner || feedback) && (
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-4 space-y-2.5">
               {offlineBanner && <AlertBanner response={offlineBanner} />}
               {feedback && (
                 <AlertBanner
@@ -198,7 +204,7 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-5" noValidate>
+          <form onSubmit={handleSubmit} className="mt-5 space-y-5" noValidate>
             <div>
               <label
                 htmlFor="username"
@@ -216,8 +222,8 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={submitting}
-                placeholder="kader01 atau bidan01"
-                className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white px-3.5 text-[15px] text-[#12211f] placeholder:text-[#5f6f6c]/70 transition focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
+                placeholder="Masukkan nama pengguna"
+                className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white px-3.5 text-base text-[#12211f] placeholder:text-[#5f6f6c]/70 transition focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
               />
             </div>
 
@@ -233,6 +239,8 @@ export default function LoginPage() {
                   src={iconLock}
                   alt=""
                   aria-hidden="true"
+                  width="20"
+                  height="20"
                   className="pointer-events-none absolute left-3.5 h-5 w-5"
                 />
                 <input
@@ -243,8 +251,8 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={submitting}
-                  placeholder="••••••••"
-                  className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white pr-12 pl-10 text-[15px] text-[#12211f] placeholder:text-[#5f6f6c]/70 transition focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
+                  placeholder="Masukkan kata sandi"
+                  className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white pr-12 pl-10 text-base text-[#12211f] placeholder:text-[#5f6f6c]/70 transition focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
                 />
                 <button
                   type="button"
@@ -311,22 +319,24 @@ export default function LoginPage() {
                 to="/ibu"
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[12px] px-4 text-center text-[15px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
               >
-                Saya ibu balita — masuk dengan OTP
+                Saya ibu balita, masuk dengan OTP
               </Link>
             </div>
           </form>
 
-          {/* Kartu Info Mode Luring sesuai Figma M01 */}
-          <div className="mt-5 flex items-start gap-3 rounded-[16px] border border-[#cce9e5] bg-[#e6f4f2] px-3.5 py-3.5">
+          {/* Kartu Info Mode Offline pada ponsel/tablet */}
+          <div className="mt-5 flex items-start gap-3 rounded-[16px] border border-[#cce9e5] bg-[#e6f4f2] px-3.5 py-3.5 lg:hidden">
             <img
               src={iconWifioff}
               alt=""
               aria-hidden="true"
+              width="20"
+              height="20"
               className="mt-0.5 h-5 w-5 shrink-0"
             />
             <p className="text-[13px] leading-[1.45] font-medium text-[#3a4a47]">
-              Setelah masuk pertama, aplikasi tetap berfungsi tanpa sinyal (mode
-              luring).
+              Setelah masuk pertama, aplikasi tetap berfungsi tanpa sinyal di
+              meja posyandu.
             </p>
           </div>
         </main>
