@@ -41,10 +41,13 @@ function resolveTone(meta) {
   const code = String(meta.code || '').toUpperCase();
   if (
     meta.level === 'success' ||
+    meta.http_status === 201 ||
     code.includes('SUCCESS') ||
     code.endsWith('_OK') ||
     code.endsWith('_READY') ||
-    code.endsWith('_OFFLINE')
+    code.endsWith('_OFFLINE') ||
+    code.endsWith('_CREATED') ||
+    code.endsWith('_UPDATED')
   ) {
     return 'success';
   }

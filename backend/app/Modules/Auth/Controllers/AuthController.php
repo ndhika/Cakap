@@ -3,16 +3,15 @@
 namespace App\Modules\Auth\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Audit\Services\AuditLogger;
 use App\Modules\Auth\Models\Pengguna;
 use App\Modules\Auth\Requests\LoginRequest;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -52,17 +51,15 @@ class AuthController extends Controller
             ]);
 
             if ($user !== null && ($isInactive || $attempts >= self::MAX_LOGIN_ATTEMPTS)) {
-                DB::table('jejak_audit')->insert([
-                    'audit_id' => (string) Str::uuid(),
-                    'pengguna_id' => $user->pengguna_id,
-                    'jenis_aksi' => $isInactive ? 'login_akun_nonaktif' : 'login_gagal_beruntun',
-                    'jenis_objek' => 'Pengguna',
-                    'objek_id' => (string) $user->pengguna_id,
-                    'detail' => $isInactive
+                AuditLogger::record(
+                    (int) $user->pengguna_id,
+                    $isInactive ? 'login_akun_nonaktif' : 'login_gagal_beruntun',
+                    'Pengguna',
+                    (string) $user->pengguna_id,
+                    $isInactive
                         ? 'Login ditolak karena akun nonaktif dan token aktif dicabut.'
-                        : "Login gagal mencapai {$attempts} percobaan beruntun dari IP {$request->ip()}.",
-                    'waktu' => now()->toIso8601String(),
-                ]);
+                        : "Login gagal mencapai {$attempts} percobaan beruntun dari IP {$request->ip()}."
+                );
             }
 
             return ApiResponse::error(

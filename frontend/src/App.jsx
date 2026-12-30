@@ -18,6 +18,7 @@ import iconScaleWhite from './assets/figma/icon-scale-white.svg';
 import iconShieldBrand from './assets/figma/icon-shield-brand.svg';
 import AlertBanner from './components/AlertBanner.jsx';
 import AppLayout from './components/AppLayout.jsx';
+import BidanKelolaPage from './pages/BidanKelolaPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
 import PenimbanganPage from './pages/PenimbanganPage';
@@ -428,16 +429,8 @@ export default function App() {
               />
             }
           />
-          <Route
-            path="kader"
-            element={
-              <ModulePlaceholderPage
-                badge="Bidan Desa · Manajemen Akun"
-                title="Kelola Akun Kader & Jejak Audit"
-                description="Pembuatan, pembaruan penugasan posyandu, penonaktifan akun kader, dan daftar jejak audit."
-              />
-            }
-          />
+          <Route path="kelola" element={<BidanKelolaPage initialTab="kader" />} />
+          <Route path="kader" element={<BidanKelolaPage initialTab="kader" />} />
           <Route
             path="skdn"
             element={
@@ -448,16 +441,7 @@ export default function App() {
               />
             }
           />
-          <Route
-            path="audit"
-            element={
-              <ModulePlaceholderPage
-                badge="Bidan Desa · Audit"
-                title="Jejak Audit Perubahan Penting"
-                description="Log append-only perubahan status rujukan, pengelolaan akun kader, koreksi penimbangan, dan ekspor SKDN."
-              />
-            }
-          />
+          <Route path="audit" element={<BidanKelolaPage initialTab="audit" />} />
         </Route>
 
         <Route path="*" element={<RootRedirect />} />

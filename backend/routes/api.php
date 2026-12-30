@@ -1,6 +1,8 @@
 <?php
 
+use App\Modules\Audit\Controllers\AuditController;
 use App\Modules\Auth\Controllers\AuthController;
+use App\Modules\Auth\Controllers\KaderController;
 use App\Modules\Penimbangan\Controllers\SyncController;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
@@ -40,10 +42,10 @@ Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) 
 
     Route::middleware('role:bidan')->group(static function () use ($stubResponse) {
         Route::patch('/rujukan/{id}/tindak-lanjut', static fn (Request $request, string $id) => $stubResponse("PATCH /api/rujukan/{$id}/tindak-lanjut"));
-        Route::get('/kader', static fn () => $stubResponse('GET /api/kader'));
-        Route::post('/kader', static fn () => $stubResponse('POST /api/kader'));
-        Route::patch('/kader/{id}', static fn (Request $request, string $id) => $stubResponse("PATCH /api/kader/{$id}"));
-        Route::get('/audit', static fn () => $stubResponse('GET /api/audit'));
+        Route::get('/kader', [KaderController::class, 'index']);
+        Route::post('/kader', [KaderController::class, 'store']);
+        Route::patch('/kader/{id}', [KaderController::class, 'update'])->whereNumber('id');
+        Route::get('/audit', [AuditController::class, 'index']);
     });
 
     Route::middleware('role:kader,bidan')->group(static function () use ($stubResponse) {

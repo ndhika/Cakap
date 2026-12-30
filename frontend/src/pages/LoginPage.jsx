@@ -147,7 +147,7 @@ export default function LoginPage() {
             aria-hidden="true"
             width="120"
             height="120"
-            className="pointer-events-none absolute top-[185px] -right-[35px] h-[120px] w-[120px] select-none lg:top-auto lg:right-[-25px] lg:bottom-[32px]"
+            className="pointer-events-none absolute top-[185px] -right-[35px] h-[120px] w-[120px] select-none lg:hidden"
           />
 
           <div className="relative z-10">
