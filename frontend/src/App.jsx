@@ -20,6 +20,7 @@ import AlertBanner from './components/AlertBanner.jsx';
 import AppLayout from './components/AppLayout.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
+import PenimbanganPage from './pages/PenimbanganPage';
 import { createLocalMeta } from './services/api.js';
 import {
   getDefaultRouteByRole,
@@ -373,7 +374,7 @@ export default function App() {
         >
           <Route index element={<Navigate to="/kader/timbang" replace />} />
           <Route path="beranda" element={<KaderTimbangPage />} />
-          <Route path="timbang" element={<KaderTimbangPage />} />
+          <Route path="timbang" element={<PenimbanganPage />} />
           <Route path="balita/baru" element={<DaftarBalitaPage />} />
           <Route
             path="rujukan"
