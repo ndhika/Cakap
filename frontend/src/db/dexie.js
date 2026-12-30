@@ -14,8 +14,10 @@ db.version(1).stores({
 });
 
 /**
- * Mengembalikan jumlah item yang masih menunggu sinkronisasi ke server.
+ * Mengembalikan jumlah item antrean yang akan dikirim ke POST /api/sync/push.
+ * Entri pendamping status_gizi tidak dihitung ganda karena ikut disinkronkan bersama penimbangan.
  */
-export async function getPendingQueueCount() {
-  return db.sync_queue.count();
+export async function getPendingQueueCount(dexieDb = db) {
+  const rows = await dexieDb.sync_queue.toArray();
+  return rows.filter((row) => row && row.entity_type !== 'status_gizi').length;
 }
