@@ -20,11 +20,23 @@ class SyncService
      * Tarik snapshot data khusus posyandu kader + seluruh tabel standar antropometri.
      * Field sensitif (nik_terenkripsi, otp_*) tidak pernah diekspos ke klien.
      *
-     * @return array<string, array<int, array<string, mixed>>>
+     * @return array<string, mixed>
      */
     public function pull(Pengguna $user): array
     {
         $posyanduId = (int) $user->posyandu_id;
+
+        $posyanduRow = DB::table('posyandu')
+            ->select('posyandu_id', 'nama', 'desa', 'rw')
+            ->where('posyandu_id', $posyanduId)
+            ->first();
+
+        $posyandu = $posyanduRow === null ? null : [
+            'posyandu_id' => (int) $posyanduRow->posyandu_id,
+            'nama' => $posyanduRow->nama,
+            'desa' => $posyanduRow->desa,
+            'rw' => $posyanduRow->rw,
+        ];
 
         $balitaRows = DB::table('balita')
             ->where('posyandu_id', $posyanduId)
@@ -109,6 +121,8 @@ class SyncService
             ->all();
 
         return [
+            'posyandu' => $posyandu,
+            'synced_at' => now()->toIso8601String(),
             'wali' => $waliRows,
             'balita' => $balitaRows,
             'persetujuan_wali' => $persetujuanRows,
