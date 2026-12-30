@@ -11,13 +11,18 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/^\/api\//],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
       },
       manifest: {
         name: 'CAKAP Posyandu PWA',
         short_name: 'CAKAP',
         description: 'Pencatatan Penimbangan Balita & Rujukan Posyandu Offline-First',
-        theme_color: '#0f766e',
-        background_color: '#f8fafc',
+        theme_color: '#0b6b63',
+        background_color: '#f5f8f7',
         display: 'standalone',
         start_url: '/',
         icons: [
