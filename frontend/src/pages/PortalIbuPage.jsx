@@ -17,7 +17,7 @@ import {
 const DEFAULT_DISCLAIMER_TITLE =
   'Informasi Pemantauan Pertumbuhan (Bukan Diagnosis Medis)';
 const DEFAULT_DISCLAIMER_MESSAGE =
-  'Grafik KMS dan ringkasan ini merupakan hasil pemantauan pertumbuhan Posyandu berdasarkan Permenkes No. 2 Tahun 2020, bukan diagnosis medis. Jika ada tanda risiko atau pertanyaan kesehatan anak, silakan berkonsultasi dengan Bidan Desa atau Puskesmas terdekat.';
+  'Grafik KMS dan ringkasan ini merupakan hasil penapisan awal pertumbuhan Posyandu berbasis tabel acuan Permenkes No. 2 Tahun 2020, bukan diagnosis medis. Jika ada tanda risiko atau pertanyaan kesehatan anak, silakan berkonsultasi dengan Bidan Desa atau Puskesmas terdekat.';
 
 const STATUS_BADGE_STYLES = {
   baik: 'border-[#1e7b46]/30 bg-[#e3f4ea] text-[#1e7b46]',
@@ -190,23 +190,29 @@ export default function PortalIbuPage() {
       STATUS_BADGE_STYLES.belum_ada_data;
 
     return (
-      <div className="min-h-screen bg-[#f5f8f7] px-3 py-4 md:px-6 md:py-8">
+      <div className="cakap-canvas min-h-screen px-3 py-4 md:px-6 md:py-8">
         <div className="mx-auto w-full max-w-[860px] space-y-4">
           {/* Header Portal Ibu */}
-          <header className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#dde5e3] bg-white px-4 py-3.5 md:px-6">
-            <div className="flex items-center gap-3">
-              <img
-                src={iconShieldBrand}
-                alt=""
-                width="36"
-                height="36"
-                className="h-9 w-9 shrink-0"
-              />
+          <header className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[18px] bg-[#084f49] px-4 py-4 text-white shadow-[0_4px_16px_rgba(6,61,56,0.14)] md:px-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-[#f2a93b]/25"
+            />
+            <div className="relative z-10 flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-white">
+                <img
+                  src={iconShieldBrand}
+                  alt=""
+                  width="24"
+                  height="24"
+                  className="h-6 w-6"
+                />
+              </div>
               <div>
-                <h1 className="font-display text-[18px] leading-tight font-bold text-[#12211f]">
+                <h1 className="font-display text-[18px] leading-tight font-extrabold text-white">
                   Portal KMS Ibu Balita
                 </h1>
-                <p className="text-[13px] text-[#5f6f6c]">
+                <p className="text-[13px] text-[#cce9e5]">
                   {portalData.wali?.nama || 'Wali Balita'}
                   {portalData.wali?.hubungan
                     ? ` · ${portalData.wali.hubungan}`
@@ -221,7 +227,7 @@ export default function PortalIbuPage() {
             <button
               type="button"
               onClick={handleLogoutPortal}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[#dde5e3] bg-white px-4 text-[14px] font-semibold text-[#3a4a47] transition hover:bg-[#f5f8f7]"
+              className="relative z-10 inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-white/25 bg-white/12 px-4 text-[14px] font-semibold text-white transition hover:bg-white/20"
             >
               Keluar
             </button>
@@ -452,25 +458,25 @@ export default function PortalIbuPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] md:justify-center md:px-6 md:py-10">
-      <div className="flex min-h-screen w-full flex-col bg-[#f5f8f7] md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#dde5e3] md:bg-white md:shadow-[0_14px_36px_rgba(18,33,31,0.07)]">
-        <header className="flex min-h-[64px] items-center gap-3 border-b border-[#dde5e3] bg-white px-4 md:px-6">
+    <div className="cakap-canvas flex min-h-screen flex-col items-center justify-start md:justify-center md:px-6 md:py-10">
+      <div className="flex min-h-screen w-full flex-col bg-[#e9f0ee] md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#cddcd9] md:bg-white md:shadow-[0_14px_36px_rgba(16,33,31,0.09)]">
+        <header className="flex min-h-[64px] items-center justify-between gap-3 border-b border-white/10 bg-[#084f49] px-4 text-white md:px-6">
+          <h1 className="font-display text-[18px] font-extrabold text-white">
+            Masuk ibu balita
+          </h1>
           <Link
             to="/login"
-            aria-label="Kembali ke login petugas"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] transition hover:bg-[#e6f4f2]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[10px] border border-white/25 bg-white/12 px-3 text-[13px] font-semibold text-white transition hover:bg-white/20"
           >
             <img
               src={iconBack}
               alt=""
-              width="24"
-              height="24"
-              className="h-6 w-6"
+              width="18"
+              height="18"
+              className="h-4 w-4 brightness-0 invert"
             />
+            <span>Kembali</span>
           </Link>
-          <h1 className="font-display text-[18px] font-bold text-[#12211f]">
-            Masuk ibu balita
-          </h1>
         </header>
 
         <div className="relative overflow-hidden bg-[#e6f4f2] px-6 py-7 text-center">
@@ -504,7 +510,7 @@ export default function PortalIbuPage() {
           </p>
         </div>
 
-        <main className="flex-1 space-y-4 bg-[#f5f8f7] px-4 py-5 md:bg-white md:px-6 md:py-6">
+        <main className="flex-1 space-y-4 bg-[#e9f0ee] px-4 py-5 md:bg-white md:px-6 md:py-6">
           {feedback && (
             <AlertBanner
               response={feedback}

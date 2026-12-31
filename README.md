@@ -1,6 +1,6 @@
-# CAKAP — Sistem Pencatatan Penimbangan & Rujukan Posyandu Offline-First
+# CAKAP: Sistem Pencatatan Penimbangan & Rujukan Posyandu Offline-First
 
-**CAKAP** (*Catatan Antropometri Kader & Aksi Penimbangan*) adalah aplikasi *Progressive Web App* (PWA) berarsitektur *offline-first* yang dirancang untuk membantu Kader Posyandu, Bidan Desa / Petugas Gizi Puskesmas, serta Ibu Balita dalam mencatat penimbangan, menghitung status gizi secara instan tanpa internet, menerbitkan tiket rujukan 2T/BGM/Wasting/Turun Ekstrem beserta QR Code luring, hingga memantau tindak lanjut rujukan secara terpadu.
+**CAKAP** (*Catatan Antropometri Kader & Aksi Penimbangan*) adalah prototipe *Progressive Web App* (PWA) berarsitektur *offline-first* untuk membantu Kader Posyandu, Bidan Desa / Petugas Gizi Puskesmas, serta Ibu Balita dalam mencatat penimbangan, melakukan penapisan awal status gizi secara luring di perangkat setelah sinkronisasi awal (berbasis pendekatan 1-SD tabel Permenkes No. 2/2020, bukan diagnosis medis), menerbitkan tiket rujukan 2T/BGM/Wasting/Turun Ekstrem beserta QR Code di perangkat, hingga memantau tindak lanjut rujukan secara terpadu.
 
 ---
 
@@ -12,7 +12,16 @@ Repositori ini menggunakan arsitektur **Decoupled Offline-First PWA Client + Mod
 - **Backend (`/backend`):** PHP 8.2+ & **Laravel 11** (Monolit Modular: *Auth, Balita, Penimbangan, Rujukan, SKDN, Audit*) + **Laravel Sanctum** (Bearer Token + RBAC `kader` / `bidan`) + CORS terkonfigurasi.
 - **Basis Data:** Skema 11 tabel (`diagram/ddl.sql`) yang mendukung **SQLite 3** (pengembangan lokal & pengujian otomatis) maupun **MySQL 8** (produksi).
 
-Rincian spesifikasi domain, aturan Z-score Permenkes No. 2/2020, protokol sinkronisasi idempoten, dan kontrak 12 endpoint REST API terdokumentasi di [`TECHSTACK.md`](TECHSTACK.md).
+Rincian metodologi penapisan Z-score, batasan tabel acuan lokal, dan status pengujian terdokumentasi di [`docs/batasan_teknis_zscore.md`](docs/batasan_teknis_zscore.md) dan [`docs/qa_nfr_checklist.md`](docs/qa_nfr_checklist.md).
+
+---
+
+## Ruang Lingkup & Batasan Prototipe
+
+- **Penapisan Z-score (Bukan Diagnosis Medis):** Perhitungan Z-score menggunakan pendekatan linier 1-SD (`median`, `sd_min1`, `sd_plus1`) dengan interval `0,5 cm` pada indeks `BB/PB` dan `BB/TB`, bukan rumus klinis penuh WHO Anthro LMS (`0,1 cm`). Hasil digunakan untuk penapisan awal di posyandu dan tetap memerlukan evaluasi tenaga kesehatan.
+- **Prasyarat Mode Offline:** `Service Worker` hanya menyimpan aset statis aplikasi (`HTML/JS/CSS/SVG`). Kader wajib login saat online minimal sekali di awal agar `IndexedDB` (`Dexie.js`) memuat data posyandu dan 848 baris tabel acuan.
+- **Simulasi WhatsApp & OTP:** Pengiriman tiket rujukan via WhatsApp dan OTP 6 digit Portal Ibu menggunakan `MockWhatsappService` yang mencatat simulasi ke `backend/storage/logs/laravel.log`, belum terhubung ke WhatsApp Business API produksi.
+- **Basis Data Uji:** Pengembangan lokal dan seluruh uji otomatis berjalan pada **SQLite 3** dengan skema yang disiapkan kompatibel terhadap **MySQL 8** (uji beban produksi belum dilakukan).
 
 ---
 
@@ -23,9 +32,8 @@ cakap/
 ├── frontend/       # React 18 + Vite + Tailwind CSS + Offline-First PWA
 ├── backend/        # Laravel 11 Modular Monolith REST API + Sanctum + 11-Table Schema
 ├── diagram/        # Sumber diagram (.svg, .drawio, .mmd), ddl.sql, & skrip konsistensi
-├── docs/           # Dokumen spesifikasi sistem & perancangan proyek
-├── TECHSTACK.md    # Referensi teknis tim pengembang & kontrak REST API
-└── README.md       # Panduan setup proyek & daftar akun demo
+├── docs/           # Batasan teknis Z-score, checklist QA/NFR, & arsip dokumen tugas (P03, P05, G1, G2)
+└── README.md       # Panduan setup proyek, batasan prototipe, & daftar akun demo
 ```
 
 ---
@@ -95,5 +103,5 @@ npm run preview
 
 ## Dokumen & Sumber Diagram
 
-- [`diagram/`](diagram/) — Seluruh sumber diagram terstruktur (`.svg`, `.drawio`, `.mmd`) dan skema [`diagram/ddl.sql`](diagram/ddl.sql).
-- [`docs/`](docs/) — Dokumen spesifikasi proyek (`P03`, `P05`, dan `G1 v2`).
+- [`diagram/`](diagram/): Seluruh sumber diagram terstruktur (`.svg`, `.drawio`, `.mmd`) dan skema [`diagram/ddl.sql`](diagram/ddl.sql).
+- [`docs/`](docs/): [`batasan_teknis_zscore.md`](docs/batasan_teknis_zscore.md), [`qa_nfr_checklist.md`](docs/qa_nfr_checklist.md), serta arsip dokumen rancangan (`P03`, `P05`, `G1 v2`, dan `G2 v1`).

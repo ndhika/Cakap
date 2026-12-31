@@ -14,7 +14,7 @@ const MODULES = [
     title: 'Meja Timbang Kader (Offline-First)',
     badge: 'Kader',
     description:
-      'Input 1 layar tanpa pindah halaman, koreksi posisi ukur ±0,7 cm, kalkulasi Z-score lokal < 1 detik, serta antrean sinkronisasi IndexedDB.',
+      'Input 1 layar, koreksi posisi ukur ±0,7 cm, penapisan awal Z-score 1-SD di perangkat, serta antrean sinkronisasi lokal.',
   },
   {
     title: 'Rujukan & Tindak Lanjut Bidan',
@@ -52,12 +52,12 @@ export default function HomePage() {
       const res = await checkApiHealth();
       setHealthState({
         status: 'ok',
-        message: `[${res.meta?.code || 'OK'}] ${res.meta?.message || 'API Aktif'} (${res.data?.service || 'cakap-api'} — ${res.meta?.timestamp || ''})`,
+        message: `${res.meta?.message || 'Layanan API aktif'} (${res.data?.service || 'cakap-api'})`,
       });
     } catch (err) {
       setHealthState({
         status: 'error',
-        message: `[${err.code || 'NETWORK_ERROR'}] Tidak terhubung ke ${API_BASE_URL} (${err.message})`,
+        message: `Tidak dapat terhubung ke ${API_BASE_URL} (${err.message})`,
       });
     }
   }

@@ -98,31 +98,39 @@ export default function DaftarBalitaPage() {
   const isAgeWarning = feedback?.meta?.code === 'AGE_OUT_OF_RANGE';
 
   return (
-    <div className="rounded-[16px] border border-[#dde5e3] bg-white p-4 sm:p-6">
-      <div className="flex items-start gap-3 border-b border-[#dde5e3] pb-4">
-        <Link
-          to="/kader/timbang"
-          aria-label="Kembali ke beranda penimbangan"
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] transition hover:bg-[#e6f4f2]"
-        >
-          <img
-            src={iconBack}
-            alt=""
-            width="24"
-            height="24"
-            className="h-6 w-6"
-          />
-        </Link>
-        <div className="min-w-0">
-          <h2 className="font-display text-[20px] leading-snug font-bold text-[#12211f] sm:text-[22px]">
-            Daftarkan balita
-          </h2>
-          <p className="mt-0.5 text-[13px] text-[#5f6f6c]">
-            Isi data wajib bertanda bintang. Telepon dan NIK bersifat opsional
-            dan dapat dilengkapi kemudian.
-          </p>
+    <div className="overflow-hidden rounded-[18px] border border-[#cddcd9] bg-white shadow-[0_2px_10px_rgba(16,33,31,0.04)]">
+      <div className="relative overflow-hidden bg-[#084f49] px-4 py-4 text-white sm:px-6 sm:py-5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-[#f2a93b]/25"
+        />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="font-display text-[20px] leading-snug font-extrabold text-white sm:text-[22px]">
+              Daftarkan balita baru
+            </h2>
+            <p className="mt-1 text-[13px] text-[#cce9e5]">
+              Isi data wajib bertanda bintang. Telepon dan NIK bersifat opsional
+              dan dapat dilengkapi kemudian.
+            </p>
+          </div>
+          <Link
+            to="/kader/timbang"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-[10px] border border-white/25 bg-white/12 px-3.5 text-[13px] font-semibold text-white transition hover:bg-white/20"
+          >
+            <img
+              src={iconBack}
+              alt=""
+              width="18"
+              height="18"
+              className="h-4 w-4 brightness-0 invert"
+            />
+            <span>Kembali</span>
+          </Link>
         </div>
       </div>
+
+      <div className="p-4 sm:p-6">
 
       {feedback && (
         <div className="mt-4">
@@ -489,10 +497,10 @@ export default function DaftarBalitaPage() {
         </div>
 
         {/* Persetujuan UU PDP v1 */}
-        <div className="border-t border-[#dde5e3] pt-5">
+        <div className="border-t border-[#cddcd9] pt-5">
           <label
             htmlFor="persetujuan-wali"
-            className="flex items-start gap-3 rounded-[14px] border border-[#dde5e3] bg-[#f5f8f7] px-4 py-3.5 transition hover:border-[#0b6b63]"
+            className="flex items-start gap-3 rounded-[14px] border border-[#ead7b3] bg-[#fbf6ec] px-4 py-3.5 transition hover:border-[#0b6b63]"
           >
             <input
               id="persetujuan-wali"
@@ -551,6 +559,7 @@ export default function DaftarBalitaPage() {
           </div>
         </div>
       </form>
+      </div>
     </div>
   );
 }

@@ -267,7 +267,7 @@ export default function QrScannerModal({ isOpen, onClose, onTicketDetected }) {
         </form>
 
         <p className="text-[12px] text-[#5f6f6c]">
-          QR hanya memuat kode tiket, inisial anak, umur, dan alasan rujukan—tanpa NIK maupun nama lengkap.
+          QR hanya memuat kode tiket, inisial anak, umur, dan alasan rujukan, tanpa NIK maupun nama lengkap.
         </p>
       </div>
     </div>

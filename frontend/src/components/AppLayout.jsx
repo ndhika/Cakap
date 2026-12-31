@@ -94,6 +94,74 @@ function formatTodayIndonesian() {
   }
 }
 
+function SidebarBrandHeader({ roleBadge, subtitle }) {
+  return (
+    <div className="relative overflow-hidden border-b border-white/10 px-5 pt-6 pb-5">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-9 -right-7 h-28 w-28 rounded-full bg-[#f2a93b]/20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full border border-[#9fd8d1]/20"
+      />
+
+      <div className="relative z-10 flex items-center gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-white/14 ring-1 ring-white/25">
+          <img
+            src={iconScaleWhite}
+            alt="CAKAP"
+            width="24"
+            height="24"
+            className="h-6 w-6"
+          />
+        </div>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="font-display text-[20px] leading-none font-extrabold tracking-tight text-white">
+              CAKAP
+            </span>
+            <span className="rounded-md bg-[#f2a93b] px-2 py-0.5 text-[11px] font-bold text-[#10211f]">
+              {roleBadge}
+            </span>
+          </div>
+          <p className="mt-1.5 truncate text-[12px] font-medium text-[#cce9e5]">
+            {subtitle}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SidebarProfileFooter({ user, roleLabel, onLogout }) {
+  return (
+    <div className="border-t border-white/10 p-4">
+      <div className="rounded-[14px] border border-white/12 bg-[#042e2a] p-3.5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2a93b] text-[13px] font-extrabold text-[#10211f]">
+            {getInitials(user?.nama || user?.username)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14px] font-bold text-white">
+              {user?.nama || user?.username || roleLabel}
+            </p>
+            <p className="truncate text-[12px] text-[#9fd8d1]">{roleLabel}</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onLogout}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[10px] border border-white/20 bg-white/10 px-3 text-[13px] font-semibold text-white transition hover:bg-white/18"
+        >
+          Keluar akun
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function AppLayout() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -214,7 +282,7 @@ export default function AppLayout() {
     isSyncing,
   };
 
-  // Layout Bidan (Sidebar 240px di laptop/desktop, tab horizontal di tablet/ponsel)
+  // Layout Bidan (Sidebar deep-teal 256px di desktop, header teal + tab strip di tablet/ponsel)
   if (user?.peran === 'bidan') {
     const pageMeta = BIDAN_PAGE_META[location.pathname] || {
       title: 'Dashboard Bidan',
@@ -222,78 +290,65 @@ export default function AppLayout() {
     };
 
     return (
-      <div className="flex min-h-screen bg-[#f5f8f7] text-[#12211f]">
-        <aside className="hidden lg:flex lg:w-[240px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[#dde5e3] lg:bg-white">
-          <div className="flex items-center gap-3 px-6 pt-5 pb-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#0b6b63]">
-              <img
-                src={iconScaleWhite}
-                alt="CAKAP"
-                width="24"
-                height="24"
-                className="h-6 w-6"
-              />
-            </div>
-            <span className="font-display text-[20px] font-extrabold tracking-tight text-[#12211f]">
-              CAKAP
-            </span>
-          </div>
+      <div className="cakap-canvas flex min-h-screen text-[#10211f]">
+        <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[256px] lg:shrink-0 lg:flex-col lg:bg-[#063d38] lg:text-white">
+          <SidebarBrandHeader
+            roleBadge="Bidan"
+            subtitle="Wilayah Posyandu Binaan"
+          />
 
-          <nav aria-label="Navigasi Bidan" className="flex-1 space-y-1 px-3">
+          <nav aria-label="Navigasi Bidan" className="flex-1 space-y-1.5 px-3 py-4">
+            <p className="px-3 pb-1 text-[11px] font-semibold text-[#9fd8d1]">
+              Menu wilayah binaan
+            </p>
             {BIDAN_NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex min-h-[44px] items-center gap-3 rounded-[10px] px-3.5 text-[14px] transition ${
+                  `relative flex min-h-[46px] items-center gap-3 rounded-[12px] px-3.5 text-[14px] transition ${
                     isActive
-                      ? 'bg-[#e6f4f2] font-bold text-[#0b6b63]'
-                      : 'font-medium text-[#3a4a47] hover:bg-[#f5f8f7]'
+                      ? 'bg-white font-bold text-[#063d38] shadow-xs'
+                      : 'font-medium text-[#e6f4f2] hover:bg-white/10 hover:text-white'
                   }`
                 }
               >
-                <img
-                  src={item.icon}
-                  alt=""
-                  width="20"
-                  height="20"
-                  className="h-5 w-5 shrink-0"
-                />
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1.5 h-6 w-1 rounded-full bg-[#f2a93b]"
+                      />
+                    )}
+                    <img
+                      src={item.icon}
+                      alt=""
+                      width="20"
+                      height="20"
+                      className={`h-5 w-5 shrink-0 ${
+                        isActive ? '' : 'brightness-0 invert opacity-90'
+                      }`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
 
-          <div className="border-t border-[#dde5e3] p-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6f4f2] text-[13px] font-bold text-[#0b6b63]">
-                {getInitials(user?.nama || user?.username)}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-bold text-[#12211f]">
-                  {user?.nama || user?.username}
-                </p>
-                <p className="truncate text-[12px] text-[#5f6f6c]">
-                  Bidan Desa
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[10px] border border-[#dde5e3] bg-[#f5f8f7] px-3 text-[13px] font-semibold text-[#3a4a47] transition hover:bg-[#e6f4f2] hover:text-[#0b6b63]"
-            >
-              Keluar
-            </button>
-          </div>
+          <SidebarProfileFooter
+            user={user}
+            roleLabel="Bidan Desa"
+            onLogout={handleLogout}
+          />
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 border-b border-[#dde5e3] bg-white">
-            <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#0b6b63] lg:hidden">
+          <header className="sticky top-0 z-20 border-b border-white/10 bg-[#084f49] text-white lg:border-[#cddcd9] lg:bg-white/95 lg:text-[#10211f] lg:backdrop-blur-xs">
+            <div className="flex min-h-[64px] items-center justify-between gap-2.5 px-4 py-2.5 lg:px-6 lg:py-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] bg-white/15 ring-1 ring-white/25 lg:hidden">
                   <img
                     src={iconScaleWhite}
                     alt="CAKAP"
@@ -302,19 +357,23 @@ export default function AppLayout() {
                     className="h-5 w-5"
                   />
                 </div>
-                <div className="min-w-0">
-                  <h1 className="font-display truncate text-[20px] leading-tight font-extrabold text-[#12211f] lg:text-[22px]">
+                <div className="min-w-0 flex-1">
+                  <h1 className="font-display truncate text-[18px] leading-tight font-extrabold sm:text-[20px] lg:text-[22px]">
                     {pageMeta.title}
                   </h1>
-                  <p className="truncate text-[13px] text-[#5f6f6c]">
+                  <p className="truncate text-[12px] text-[#cce9e5] lg:text-[13px] lg:text-[#516360]">
                     {pageMeta.subtitle}
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
+                <span className="hidden rounded-full border border-[#cce9e5] bg-[#e6f4f2] px-3 py-1 text-[12px] font-semibold text-[#063d38] lg:inline-flex">
+                  {formatTodayIndonesian()}
+                </span>
+
                 {!isOnline && (
-                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] bg-[#fdf1d8] px-3 py-1 text-[13px] font-semibold text-[#8f5b00]">
+                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#fef0d5] px-3 py-1 text-[12px] font-bold text-[#7a4d00]">
                     <img
                       src={iconWifioff}
                       alt=""
@@ -329,7 +388,7 @@ export default function AppLayout() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#dde5e3] bg-white px-3.5 text-[13px] font-semibold text-[#3a4a47] transition hover:bg-[#f5f8f7] lg:hidden"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-white/25 bg-white/12 px-3.5 text-[13px] font-semibold text-white transition hover:bg-white/20 lg:hidden"
                 >
                   Keluar
                 </button>
@@ -338,34 +397,40 @@ export default function AppLayout() {
 
             <nav
               aria-label="Navigasi Bidan Mobile"
-              className="flex gap-1.5 overflow-x-auto border-t border-[#dde5e3] px-4 py-2 lg:hidden"
+              className="flex gap-1.5 overflow-x-auto border-t border-white/10 bg-[#063d38] px-3 py-2 lg:hidden"
             >
               {BIDAN_NAV.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[10px] px-3 text-[13px] transition ${
+                    `inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[10px] px-3.5 text-[13px] transition ${
                       isActive
-                        ? 'bg-[#e6f4f2] font-bold text-[#0b6b63]'
-                        : 'font-medium text-[#3a4a47] hover:bg-[#f5f8f7]'
+                        ? 'bg-white font-bold text-[#063d38]'
+                        : 'font-medium text-[#e6f4f2] hover:bg-white/10'
                     }`
                   }
                 >
-                  <img
-                    src={item.icon}
-                    alt=""
-                    width="16"
-                    height="16"
-                    className="h-4 w-4 shrink-0"
-                  />
-                  <span>{item.label}</span>
+                  {({ isActive }) => (
+                    <>
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="16"
+                        height="16"
+                        className={`h-4 w-4 shrink-0 ${
+                          isActive ? '' : 'brightness-0 invert opacity-90'
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
           </header>
 
-          <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5 lg:px-6">
+          <main className="mx-auto w-full max-w-6xl flex-1 space-y-4 px-4 py-5 lg:px-6 lg:py-6">
             {toastEnvelope && (
               <AlertBanner
                 response={toastEnvelope}
@@ -384,114 +449,110 @@ export default function AppLayout() {
     (user?.posyandu_id ? `Posyandu #${user.posyandu_id}` : 'Posyandu');
 
   return (
-    <div className="flex min-h-screen bg-[#f5f8f7] text-[#12211f]">
-      {/* Sidebar kiri khusus laptop/desktop (lg+) */}
-      <aside className="hidden lg:flex lg:w-[240px] lg:shrink-0 lg:flex-col lg:border-r lg:border-[#dde5e3] lg:bg-white">
-        <div className="flex items-center gap-3 px-6 pt-5 pb-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#0b6b63]">
-            <img
-              src={iconScaleWhite}
-              alt="CAKAP"
-              width="24"
-              height="24"
-              className="h-6 w-6"
-            />
-          </div>
-          <div className="min-w-0">
-            <span className="font-display block text-[20px] leading-none font-extrabold tracking-tight text-[#12211f]">
-              CAKAP
-            </span>
-            <span className="mt-1 block truncate text-[12px] text-[#5f6f6c]">
-              {posyanduLabel}
-            </span>
-          </div>
-        </div>
+    <div className="cakap-canvas flex min-h-screen text-[#10211f]">
+      {/* Sidebar deep-teal khusus laptop/desktop (lg+) */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[256px] lg:shrink-0 lg:flex-col lg:bg-[#063d38] lg:text-white">
+        <SidebarBrandHeader roleBadge="Kader" subtitle={posyanduLabel} />
 
-        <nav aria-label="Navigasi Kader Desktop" className="flex-1 space-y-1 px-3">
+        <nav aria-label="Navigasi Kader Desktop" className="flex-1 space-y-1.5 px-3 py-4">
+          <p className="px-3 pb-1 text-[11px] font-semibold text-[#9fd8d1]">
+            Menu posyandu
+          </p>
           {KADER_NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex min-h-[44px] items-center justify-between gap-3 rounded-[10px] px-3.5 text-[14px] transition ${
+                `relative flex min-h-[46px] items-center justify-between gap-3 rounded-[12px] px-3.5 text-[14px] transition ${
                   isActive
-                    ? 'bg-[#e6f4f2] font-bold text-[#0b6b63]'
-                    : 'font-medium text-[#3a4a47] hover:bg-[#f5f8f7]'
+                    ? 'bg-white font-bold text-[#063d38] shadow-xs'
+                    : 'font-medium text-[#e6f4f2] hover:bg-white/10 hover:text-white'
                 }`
               }
             >
-              <span className="flex min-w-0 items-center gap-3">
-                <img
-                  src={item.icon}
-                  alt=""
-                  width="20"
-                  height="20"
-                  className="h-5 w-5 shrink-0"
-                />
-                <span className="truncate">{item.label}</span>
-              </span>
-              {item.to === '/kader/sinkron' && queueCount > 0 && (
-                <span className="rounded-full bg-[#fdf1d8] px-2 py-0.5 text-[11px] font-bold text-[#8f5b00]">
-                  {queueCount}
-                </span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1.5 h-6 w-1 rounded-full bg-[#f2a93b]"
+                    />
+                  )}
+                  <span className="flex min-w-0 items-center gap-3">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      width="20"
+                      height="20"
+                      className={`h-5 w-5 shrink-0 ${
+                        isActive ? '' : 'brightness-0 invert opacity-90'
+                      }`}
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.to === '/kader/sinkron' && queueCount > 0 && (
+                    <span className="rounded-full bg-[#f2a93b] px-2 py-0.5 text-[11px] font-extrabold text-[#10211f]">
+                      {queueCount}
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="border-t border-[#dde5e3] p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6f4f2] text-[13px] font-bold text-[#0b6b63]">
-              {getInitials(user?.nama || user?.username)}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[14px] font-bold text-[#12211f]">
-                {user?.nama || user?.username || 'Kader'}
-              </p>
-              <p className="truncate text-[12px] text-[#5f6f6c]">
-                Kader Posyandu
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[10px] border border-[#dde5e3] bg-[#f5f8f7] px-3 text-[13px] font-semibold text-[#3a4a47] transition hover:bg-[#e6f4f2] hover:text-[#0b6b63]"
-          >
-            Keluar
-          </button>
-        </div>
+        <SidebarProfileFooter
+          user={user}
+          roleLabel="Kader Posyandu"
+          onLogout={handleLogout}
+        />
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col pb-[88px] lg:pb-0">
-        <header className="sticky top-0 z-20 border-b border-[#dde5e3] bg-white">
-          <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-2.5 px-4 py-3 lg:max-w-5xl lg:px-6">
-            <div className="min-w-0">
-              <p className="truncate text-[13px] font-medium text-[#5f6f6c]">
-                {posyanduLabel} &middot; {formatTodayIndonesian()}
-              </p>
-              <h1 className="font-display mt-0.5 truncate text-[20px] leading-tight font-extrabold text-[#12211f] sm:text-[22px]">
-                Halo, {user?.nama || user?.username || 'Kader'}
-              </h1>
+      <div className="pb-safe-nav flex min-w-0 flex-1 flex-col lg:pb-0">
+        <header className="sticky top-0 z-20 border-b border-white/10 bg-[#084f49] text-white lg:border-[#cddcd9] lg:bg-white/95 lg:text-[#10211f] lg:backdrop-blur-xs">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-2.5 px-4 py-3 lg:max-w-5xl lg:flex-row lg:items-center lg:justify-between lg:px-6">
+            <div className="flex min-w-0 items-center justify-between gap-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] bg-white/15 ring-1 ring-white/25 lg:hidden">
+                  <img
+                    src={iconScaleWhite}
+                    alt="CAKAP"
+                    width="20"
+                    height="20"
+                    className="h-5 w-5"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#cce9e5] lg:text-[#516360]">
+                    <span className="rounded-md bg-white/15 px-2 py-0.5 font-semibold text-white lg:bg-[#e6f4f2] lg:text-[#063d38]">
+                      {posyanduLabel}
+                    </span>
+                    <span className="truncate">{formatTodayIndonesian()}</span>
+                  </div>
+                  <h1 className="font-display mt-0.5 truncate text-[18px] leading-tight font-extrabold sm:text-[21px]">
+                    Halo, {user?.nama || user?.username || 'Kader'}
+                  </h1>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] border border-white/25 bg-white/12 px-3 text-[13px] font-semibold text-white transition hover:bg-white/20 lg:hidden"
+              >
+                Keluar
+              </button>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex min-w-0 items-center lg:shrink-0">
               <SyncStatusBar
                 isOnline={isOnline}
                 isSyncing={isSyncing}
                 pendingCount={queueCount}
                 lastSyncedAt={syncState.lastSyncedAt}
                 onSyncNow={handleManualSync}
+                className="w-full justify-start lg:w-auto lg:justify-end"
               />
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#dde5e3] bg-white px-3 text-[13px] font-semibold text-[#3a4a47] transition hover:border-[#0b6b63] hover:text-[#0b6b63] lg:hidden"
-              >
-                Keluar
-              </button>
             </div>
           </div>
         </header>
@@ -525,32 +586,32 @@ export default function AppLayout() {
       {/* Bottom Tab Bar untuk ponsel & tablet (< lg) */}
       <nav
         aria-label="Navigasi Kader"
-        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#dde5e3] bg-white lg:hidden"
+        className="bottom-nav-safe fixed right-0 bottom-0 left-0 z-30 border-t border-[#cddcd9] bg-white shadow-[0_-4px_16px_rgba(16,33,31,0.08)] lg:hidden"
       >
-        <div className="mx-auto grid h-[72px] max-w-3xl grid-cols-5 items-center px-2">
+        <div className="mx-auto grid h-[74px] max-w-3xl grid-cols-5 items-center px-1.5">
           <NavLink
             to="/kader/beranda"
             className={({ isActive }) =>
-              `flex min-h-11 flex-col items-center justify-center gap-1 text-[12px] ${
+              `flex min-h-11 flex-col items-center justify-center gap-1 text-[11.5px] ${
                 isActive
-                  ? 'font-semibold text-[#0b6b63]'
-                  : 'font-medium text-[#5f6f6c]'
+                  ? 'font-bold text-[#0b6b63]'
+                  : 'font-medium text-[#516360]'
               }`
             }
           >
             {({ isActive }) => (
               <>
                 <span
-                  className={`flex h-[30px] w-[52px] items-center justify-center rounded-[15px] transition ${
+                  className={`flex h-[30px] w-[50px] items-center justify-center rounded-[15px] transition ${
                     isActive ? 'bg-[#e6f4f2]' : ''
                   }`}
                 >
                   <img
                     src={iconHome}
                     alt=""
-                    width="24"
-                    height="24"
-                    className="h-6 w-6"
+                    width="22"
+                    height="22"
+                    className="h-5 w-5"
                   />
                 </span>
                 <span>Beranda</span>
@@ -561,26 +622,26 @@ export default function AppLayout() {
           <NavLink
             to="/kader/balita/baru"
             className={({ isActive }) =>
-              `flex min-h-11 flex-col items-center justify-center gap-1 text-[12px] ${
+              `flex min-h-11 flex-col items-center justify-center gap-1 text-[11.5px] ${
                 isActive
-                  ? 'font-semibold text-[#0b6b63]'
-                  : 'font-medium text-[#5f6f6c]'
+                  ? 'font-bold text-[#0b6b63]'
+                  : 'font-medium text-[#516360]'
               }`
             }
           >
             {({ isActive }) => (
               <>
                 <span
-                  className={`flex h-[30px] w-[52px] items-center justify-center rounded-[15px] transition ${
+                  className={`flex h-[30px] w-[50px] items-center justify-center rounded-[15px] transition ${
                     isActive ? 'bg-[#e6f4f2]' : ''
                   }`}
                 >
                   <img
                     src={iconUsers}
                     alt=""
-                    width="24"
-                    height="24"
-                    className="h-6 w-6"
+                    width="22"
+                    height="22"
+                    className="h-5 w-5"
                   />
                 </span>
                 <span>Balita</span>
@@ -595,19 +656,19 @@ export default function AppLayout() {
             {({ isActive }) => (
               <>
                 <span
-                  className={`-mt-6 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#0b6b63] shadow-[0_6px_16px_rgba(11,107,99,0.28)] ring-4 ring-white transition hover:bg-[#0f8077] ${
+                  className={`-mt-6 flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#0b6b63] shadow-[0_6px_16px_rgba(11,107,99,0.32)] ring-4 ring-[#fde8c4] transition hover:bg-[#0f8077] ${
                     isActive ? 'scale-105' : ''
                   }`}
                 >
                   <img
                     src={iconScaleWhite}
                     alt=""
-                    width="28"
-                    height="28"
-                    className="h-7 w-7"
+                    width="26"
+                    height="26"
+                    className="h-6 w-6"
                   />
                 </span>
-                <span className="mt-0.5 text-[12px] font-semibold text-[#0b6b63]">
+                <span className="mt-0.5 text-[11.5px] font-bold text-[#0b6b63]">
                   Timbang
                 </span>
               </>
@@ -617,26 +678,26 @@ export default function AppLayout() {
           <NavLink
             to="/kader/skdn"
             className={({ isActive }) =>
-              `flex min-h-11 flex-col items-center justify-center gap-1 text-[12px] ${
+              `flex min-h-11 flex-col items-center justify-center gap-1 text-[11.5px] ${
                 isActive
-                  ? 'font-semibold text-[#0b6b63]'
-                  : 'font-medium text-[#5f6f6c]'
+                  ? 'font-bold text-[#0b6b63]'
+                  : 'font-medium text-[#516360]'
               }`
             }
           >
             {({ isActive }) => (
               <>
                 <span
-                  className={`flex h-[30px] w-[52px] items-center justify-center rounded-[15px] transition ${
+                  className={`flex h-[30px] w-[50px] items-center justify-center rounded-[15px] transition ${
                     isActive ? 'bg-[#e6f4f2]' : ''
                   }`}
                 >
                   <img
                     src={iconFile}
                     alt=""
-                    width="24"
-                    height="24"
-                    className="h-6 w-6"
+                    width="22"
+                    height="22"
+                    className="h-5 w-5"
                   />
                 </span>
                 <span>Rekap</span>
@@ -647,29 +708,29 @@ export default function AppLayout() {
           <NavLink
             to="/kader/sinkron"
             className={({ isActive }) =>
-              `relative flex min-h-11 flex-col items-center justify-center gap-1 text-[12px] ${
+              `relative flex min-h-11 flex-col items-center justify-center gap-1 text-[11.5px] ${
                 isActive
-                  ? 'font-semibold text-[#0b6b63]'
-                  : 'font-medium text-[#5f6f6c]'
+                  ? 'font-bold text-[#0b6b63]'
+                  : 'font-medium text-[#516360]'
               }`
             }
           >
             {({ isActive }) => (
               <>
                 <span
-                  className={`relative flex h-[30px] w-[52px] items-center justify-center rounded-[15px] transition ${
+                  className={`relative flex h-[30px] w-[50px] items-center justify-center rounded-[15px] transition ${
                     isActive ? 'bg-[#e6f4f2]' : ''
                   }`}
                 >
                   <img
                     src={iconSync}
                     alt=""
-                    width="24"
-                    height="24"
-                    className="h-6 w-6"
+                    width="22"
+                    height="22"
+                    className="h-5 w-5"
                   />
                   {queueCount > 0 && (
-                    <span className="absolute -top-1 right-1 rounded-full bg-[#8f5b00] px-1.5 text-[10px] leading-4 font-bold text-white">
+                    <span className="absolute -top-1 right-1 rounded-full bg-[#f2a93b] px-1.5 text-[10px] leading-4 font-extrabold text-[#10211f]">
                       {queueCount}
                     </span>
                   )}

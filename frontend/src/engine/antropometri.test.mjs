@@ -18,8 +18,8 @@ import {
 } from './antropometri.js';
 
 /**
- * Tabel acuan sintetis-autentik berdasarkan Permenkes No. 2 Tahun 2020 (WHO 2006)
- * untuk keperluan pengujian deterministik dan vektor silang JS <-> PHP.
+ * Sampel baris tabel acuan Permenkes No. 2 Tahun 2020 untuk uji deterministik
+ * pendekatan Z-score 1-SD dan paritas JS <-> PHP.
  */
 const STANDAR_PMK_TEST = [
   // BB/U Laki-laki

@@ -1,28 +1,40 @@
 @import "tailwindcss";
 
 :root {
+  --brand-primary-950: #042e2a;
+  --brand-primary-900: #063d38;
+  --brand-primary-800: #084f49;
   --brand-primary-700: #0b6b63;
   --brand-primary-600: #0f8077;
+  --brand-primary-200: #9fd8d1;
   --brand-primary-100: #cce9e5;
   --brand-primary-50: #e6f4f2;
+
+  --brand-accent-700: #b86e00;
   --brand-accent: #f2a93b;
+  --brand-accent-200: #f9d596;
+  --brand-accent-100: #fde8c4;
+  --brand-accent-50: #fff7e8;
 
-  --neutral-background: #f5f8f7;
+  --neutral-background: #e9f0ee;
   --neutral-surface: #ffffff;
+  --neutral-surface-soft: #f2f7f5;
+  --neutral-surface-warm: #fbf6ec;
   --neutral-white: #ffffff;
-  --neutral-line: #dde5e3;
-  --neutral-ink-900: #12211f;
-  --neutral-ink-700: #3a4a47;
-  --neutral-ink-500: #5f6f6c;
+  --neutral-line: #cddcd9;
+  --neutral-line-strong: #b3c8c4;
+  --neutral-ink-900: #10211f;
+  --neutral-ink-700: #2f423f;
+  --neutral-ink-500: #516360;
 
-  --status-info: #1d5fa8;
-  --status-info-bg: #e1edfa;
-  --status-normal: #1e7b46;
-  --status-normal-bg: #e3f4ea;
-  --status-refer: #b3261e;
-  --status-refer-bg: #fbe4e1;
-  --status-risk: #8f5b00;
-  --status-risk-bg: #fdf1d8;
+  --status-info: #185293;
+  --status-info-bg: #e3eefb;
+  --status-normal: #176839;
+  --status-normal-bg: #dff3e7;
+  --status-refer: #a31e16;
+  --status-refer-bg: #fde5e3;
+  --status-risk: #7a4d00;
+  --status-risk-bg: #fef0d5;
 }
 
 @layer base {
@@ -72,4 +84,16 @@
 .font-display {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system,
     sans-serif;
+}
+
+.cakap-canvas {
+  background: linear-gradient(180deg, #dfece9 0%, #e9f0ee 260px);
+}
+
+.pb-safe-nav {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

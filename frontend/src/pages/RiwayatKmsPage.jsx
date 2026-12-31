@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import AlertBanner from '../components/AlertBanner.jsx';
 import KmsChart from '../components/KmsChart.jsx';
 import { db } from '../db/dexie.js';
-import { createLocalMeta } from '../services/api.js';
+import { apiRequest, createLocalMeta } from '../services/api.js';
 
 function StatusBadge({ status }) {
   const normalized = String(status || 'BELUM').toUpperCase();
@@ -143,22 +143,10 @@ export default function RiwayatKmsPage({ role = 'kader' }) {
       }
 
       try {
-        const token = localStorage.getItem('cakap_token');
-        const res = await fetch(`/api/balita/${id}/riwayat`, {
-          headers: {
-            Accept: 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-        });
-        const payload = await res.json().catch(() => null);
-
-        if (!res.ok || !payload?.meta?.success) {
-          const fallbackMsg =
-            res.status === 404
-              ? 'Data balita tidak ditemukan.'
-              : 'Tidak dapat menjangkau server atau respons tidak valid.';
-          throw new Error(payload?.meta?.message || fallbackMsg);
-        }
+        const payload = await apiRequest(
+          `/balita/${encodeURIComponent(id)}/riwayat`,
+          { method: 'GET' }
+        );
 
         if (active) {
           setState({
@@ -169,13 +157,17 @@ export default function RiwayatKmsPage({ role = 'kader' }) {
         }
       } catch (err) {
         if (active) {
+          const fallbackMsg =
+            err?.status === 404
+              ? 'Data balita tidak ditemukan.'
+              : 'Tidak dapat menjangkau server atau respons tidak valid.';
           setState({
             loading: false,
             error: createLocalMeta({
               success: false,
               level: 'error',
-              code: 'BALITA_HISTORY_LOAD_FAILED',
-              message: err.message || 'Terjadi kesalahan saat memuat riwayat.',
+              code: err?.code || 'BALITA_HISTORY_LOAD_FAILED',
+              message: err?.meta?.message || err?.message || fallbackMsg,
             }),
             data: null,
           });
@@ -192,38 +184,38 @@ export default function RiwayatKmsPage({ role = 'kader' }) {
   const backHref = role === 'bidan' ? '/bidan/riwayat' : '/kader/timbang';
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6">
+    <div className="mx-auto max-w-4xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
             to={backHref}
-            className="text-sm font-semibold text-[#0b6b63] hover:underline"
+            className="inline-flex min-h-11 items-center rounded-[10px] border border-[#b3c8c4] bg-white px-3.5 text-[13px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
           >
-            &larr; Kembali
+            Kembali ke daftar
           </Link>
-          <h1 className="mt-1 font-display text-2xl font-extrabold text-[#12211f]">
+          <h1 className="mt-2 font-display text-[22px] font-extrabold text-[#10211f]">
             Riwayat &amp; Grafik KMS BB/U
           </h1>
-          <p className="text-sm text-[#5f6f6c]">
-            Standar Antropometri Anak Permenkes No. 2 Tahun 2020 (bebas NIK)
+          <p className="text-[13px] text-[#516360]">
+            Acuan pertumbuhan anak Permenkes No. 2 Tahun 2020 (bebas NIK)
           </p>
         </div>
 
         {state.data && (
           <span
-            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+            className={`rounded-full px-3 py-1 text-[12px] font-bold ${
               state.data.source === 'offline'
-                ? 'bg-amber-100 text-amber-800'
-                : 'bg-emerald-100 text-emerald-800'
+                ? 'bg-[#fef0d5] text-[#7a4d00]'
+                : 'bg-[#dff3e7] text-[#176839]'
             }`}
           >
-            {state.data.source === 'offline' ? 'Mode Luring (IndexedDB)' : 'Tersinkron Server'}
+            {state.data.source === 'offline' ? 'Data perangkat' : 'Data server'}
           </span>
         )}
       </div>
 
       {state.loading && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+        <div className="rounded-[18px] border border-[#cddcd9] bg-white p-8 text-center text-[14px] text-[#516360]">
           Memuat riwayat penimbangan dan kurva KMS...
         </div>
       )}
@@ -234,28 +226,36 @@ export default function RiwayatKmsPage({ role = 'kader' }) {
 
       {!state.loading && state.data && (
         <>
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+          <section className="relative overflow-hidden rounded-[18px] bg-[#084f49] p-5 text-white shadow-[0_4px_16px_rgba(6,61,56,0.14)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-[#f2a93b]/25"
+            />
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-[#12211f]">
+                <h2 className="font-display text-[20px] font-extrabold text-white">
                   {state.data.balita.nama}
                 </h2>
-                <p className="text-sm text-[#5f6f6c]">
-                  {state.data.balita.jenis_kelamin === 'P' ? 'Perempuan' : 'Laki-laki'}
+                <p className="mt-0.5 text-[13px] text-[#cce9e5]">
+                  {state.data.balita.jenis_kelamin === 'P'
+                    ? 'Perempuan'
+                    : 'Laki-laki'}
                   {' · '}Lahir {state.data.balita.tanggal_lahir}
                 </p>
               </div>
-              <div className="text-right">
-                <p className="text-xs font-medium text-[#5f6f6c]">Total Penimbangan</p>
-                <p className="text-xl font-extrabold text-[#0b6b63]">
+              <div className="rounded-[12px] bg-white/14 px-4 py-2 text-right ring-1 ring-white/20">
+                <p className="text-[11.5px] font-medium text-[#cce9e5]">
+                  Total Penimbangan
+                </p>
+                <p className="font-display text-[22px] font-extrabold text-[#f2a93b]">
                   {state.data.riwayat.length}
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-4 text-base font-bold text-[#12211f]">
+          <section className="rounded-[18px] border border-[#cddcd9] bg-white p-4 shadow-[0_2px_10px_rgba(16,33,31,0.04)] sm:p-5">
+            <h3 className="mb-4 font-display text-[16px] font-bold text-[#10211f]">
               Kurva Pertumbuhan BB/U
             </h3>
             <KmsChart
@@ -265,54 +265,92 @@ export default function RiwayatKmsPage({ role = 'kader' }) {
             />
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-4 text-base font-bold text-[#12211f]">
+          <section className="rounded-[18px] border border-[#cddcd9] bg-white p-4 shadow-[0_2px_10px_rgba(16,33,31,0.04)] sm:p-5">
+            <h3 className="mb-4 font-display text-[16px] font-bold text-[#10211f]">
               Tabel Riwayat Penimbangan (Terbaru di Atas)
             </h3>
 
             {!state.data.riwayat.length ? (
-              <p className="py-6 text-center text-sm text-slate-500">
+              <p className="rounded-[12px] bg-[#f2f7f5] py-6 text-center text-[14px] text-[#516360]">
                 Belum ada riwayat penimbangan untuk balita ini.
               </p>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                  <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
-                    <tr>
-                      <th className="px-4 py-3">Tanggal</th>
-                      <th className="px-4 py-3">Umur (bln)</th>
-                      <th className="px-4 py-3">Berat (kg)</th>
-                      <th className="px-4 py-3">Tinggi (cm)</th>
-                      <th className="px-4 py-3">Z BB/U</th>
-                      <th className="px-4 py-3 text-center">Status N/T</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
-                    {state.data.riwayat.map((row) => (
-                      <tr key={row.penimbangan_id} className="hover:bg-slate-50">
-                        <td className="whitespace-nowrap px-4 py-3 font-medium text-[#12211f]">
-                          {row.tanggal_timbang}
-                        </td>
-                        <td className="px-4 py-3 text-slate-700">{row.umur_bulan}</td>
-                        <td className="px-4 py-3 font-semibold text-[#12211f]">
-                          {Number(row.berat_kg).toFixed(2)}
-                        </td>
-                        <td className="px-4 py-3 text-slate-700">
-                          {Number(row.tinggi_cm).toFixed(1)}
-                        </td>
-                        <td className="px-4 py-3 text-slate-700">
+              <>
+                <div className="hidden overflow-x-auto md:block">
+                  <table className="min-w-full divide-y divide-[#cddcd9] text-left text-sm">
+                    <thead className="bg-[#e6f4f2] text-xs font-semibold tracking-wide text-[#2f423f] uppercase">
+                      <tr>
+                        <th className="rounded-l-[10px] px-4 py-3">Tanggal</th>
+                        <th className="px-4 py-3">Umur (bln)</th>
+                        <th className="px-4 py-3">Berat (kg)</th>
+                        <th className="px-4 py-3">Tinggi (cm)</th>
+                        <th className="px-4 py-3">Z BB/U</th>
+                        <th className="rounded-r-[10px] px-4 py-3 text-center">
+                          Status N/T
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#e2ecea] bg-white">
+                      {state.data.riwayat.map((row) => (
+                        <tr
+                          key={row.penimbangan_id}
+                          className="hover:bg-[#f2f7f5]"
+                        >
+                          <td className="whitespace-nowrap px-4 py-3 font-medium text-[#10211f]">
+                            {row.tanggal_timbang}
+                          </td>
+                          <td className="px-4 py-3 text-[#2f423f]">
+                            {row.umur_bulan}
+                          </td>
+                          <td className="px-4 py-3 font-semibold text-[#10211f]">
+                            {Number(row.berat_kg).toFixed(2)}
+                          </td>
+                          <td className="px-4 py-3 text-[#2f423f]">
+                            {Number(row.tinggi_cm).toFixed(1)}
+                          </td>
+                          <td className="px-4 py-3 text-[#2f423f]">
+                            {row.z_bbu !== null && row.z_bbu !== undefined
+                              ? Number(row.z_bbu).toFixed(2)
+                              : '-'}
+                          </td>
+                          <td className="px-4 py-3 text-center">
+                            <StatusBadge status={row.naik_tidak} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Reflow kartu untuk ponsel (< md) */}
+                <div className="space-y-2.5 md:hidden">
+                  {state.data.riwayat.map((row) => (
+                    <article
+                      key={row.penimbangan_id}
+                      className="rounded-[12px] border border-[#cddcd9] bg-[#f2f7f5] p-3.5 text-[13px]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-bold text-[#10211f]">
+                          {row.tanggal_timbang} ({row.umur_bulan} bln)
+                        </p>
+                        <StatusBadge status={row.naik_tidak} />
+                      </div>
+                      <p className="mt-1.5 text-[#2f423f]">
+                        Berat:{' '}
+                        <strong>{Number(row.berat_kg).toFixed(2)} kg</strong>{' '}
+                        &middot; Tinggi:{' '}
+                        <strong>{Number(row.tinggi_cm).toFixed(1)} cm</strong>{' '}
+                        &middot; Z BB/U:{' '}
+                        <strong>
                           {row.z_bbu !== null && row.z_bbu !== undefined
                             ? Number(row.z_bbu).toFixed(2)
                             : '-'}
-                        </td>
-                        <td className="px-4 py-3 text-center">
-                          <StatusBadge status={row.naik_tidak} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                        </strong>
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </>
             )}
           </section>
         </>

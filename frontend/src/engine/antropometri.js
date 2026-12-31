@@ -214,8 +214,10 @@ export function cariBarisStandar(
 }
 
 /**
- * Menghitung Z-score asimetris standar WHO / Permenkes No. 2/2020, dibulatkan 2 desimal (half-up).
+ * Pendekatan Z-score linier 1-SD per sisi dari tabel acuan Permenkes No. 2/2020
+ * (penapisan awal posyandu, bukan rumus klinis WHO LMS); dibulatkan 2 desimal (half-up).
  */
+// shortcut: pendekatan linier 1-SD & tabel BB/PB-BB/TB step 0.5 cm untuk skrining awal posyandu; gunakan rumus WHO LMS step 0.1 cm bila ditingkatkan ke evaluasi klinis.
 export function hitungZScore(nilai, median, sdMin1, sdPlus1) {
   if (
     nilai === null ||

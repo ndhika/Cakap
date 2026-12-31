@@ -12,7 +12,7 @@
   </marker>
 </defs>
 <style>text { font-family: Arial, Helvetica, sans-serif; }</style>
-<text x="570.0" y="27.2" text-anchor="middle" font-size="15" font-weight="bold" font-style="normal" fill="#1F3864">DFD Level 1 — Bagian B: Riwayat KMS, Rekap SKDN, Sinkronisasi Luring, &amp; Akun (P-5 s.d. P-8)</text>
+<text x="570.0" y="27.2" text-anchor="middle" font-size="15" font-weight="bold" font-style="normal" fill="#1F3864">DFD Level 1 (Bagian B): Riwayat KMS, Rekap SKDN, Sinkronisasi Luring, &amp; Akun (P-5 s.d. P-8)</text>
 <rect x="35" y="52" width="200" height="52" rx="3" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
 <text x="135.0" y="82.9" text-anchor="middle" font-size="14" font-weight="bold" font-style="normal" fill="#0F3D1A">Ibu Balita</text>
 <rect x="450" y="52" width="220" height="52" rx="3" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
