@@ -20,6 +20,7 @@ import AlertBanner from './components/AlertBanner.jsx';
 import AppLayout from './components/AppLayout.jsx';
 import SyncStatusBar from './components/SyncStatusBar.jsx';
 import BidanKelolaPage from './pages/BidanKelolaPage.jsx';
+import BidanRujukanPage from './pages/BidanRujukanPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
 import PenimbanganPage from './pages/PenimbanganPage';
@@ -533,16 +534,7 @@ export default function App() {
           }
         >
           <Route index element={<Navigate to="/bidan/rujukan" replace />} />
-          <Route
-            path="rujukan"
-            element={
-              <ModulePlaceholderPage
-                badge="Bidan Desa · Rujukan"
-                title="Antrean Rujukan & Tindak Lanjut"
-                description="Daftar tiket rujukan posyandu binaan beserta penanda TERTUNDA > 7 hari dan alur tindak lanjut berurutan."
-              />
-            }
-          />
+          <Route path="rujukan" element={<BidanRujukanPage />} />
           <Route path="balita/:id/kms" element={<RiwayatKmsPage role="bidan" />} />
           <Route
             path="riwayat"
