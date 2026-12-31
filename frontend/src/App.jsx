@@ -7,15 +7,9 @@ import {
   Routes,
   useOutletContext,
 } from 'react-router-dom';
-import ibuDekor1 from './assets/figma/ibu-dekor-1.svg';
-import ibuDekor2 from './assets/figma/ibu-dekor-2.svg';
-import iconBack from './assets/figma/icon-back.svg';
 import iconChartBrand from './assets/figma/icon-chart-brand.svg';
-import iconChat from './assets/figma/icon-chat.svg';
-import iconLockInfo from './assets/figma/icon-lock-info.svg';
 import iconPlusBrand from './assets/figma/icon-plus-brand.svg';
 import iconScaleWhite from './assets/figma/icon-scale-white.svg';
-import iconShieldBrand from './assets/figma/icon-shield-brand.svg';
 import AlertBanner from './components/AlertBanner.jsx';
 import AppLayout from './components/AppLayout.jsx';
 import SyncStatusBar from './components/SyncStatusBar.jsx';
@@ -24,6 +18,7 @@ import BidanRujukanPage from './pages/BidanRujukanPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
 import PenimbanganPage from './pages/PenimbanganPage';
+import PortalIbuPage from './pages/PortalIbuPage.jsx';
 import RiwayatKmsPage from './pages/RiwayatKmsPage.jsx';
 import { createLocalMeta } from './services/api.js';
 import {
@@ -364,120 +359,6 @@ function ModulePlaceholderPage({ badge, title, description }) {
         {description}
       </p>
     </section>
-  );
-}
-
-/**
- * Halaman Portal Ibu sesuai Figma HF / W01 Portal Ibu - OTP (4:809)
- * (kerangka visual + navigasi luring; verifikasi OTP penuh pada tiket Portal Ibu).
- */
-function PortalIbuPage() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] md:justify-center md:px-6 md:py-10">
-      <div className="flex min-h-screen w-full flex-col bg-[#f5f8f7] md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#dde5e3] md:bg-white md:shadow-[0_14px_36px_rgba(18,33,31,0.07)]">
-        <header className="flex min-h-[64px] items-center gap-3 border-b border-[#dde5e3] bg-white px-4 md:px-6">
-          <Link
-            to="/login"
-            aria-label="Kembali ke login petugas"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] transition hover:bg-[#e6f4f2]"
-          >
-            <img src={iconBack} alt="" width="24" height="24" className="h-6 w-6" />
-          </Link>
-          <h1 className="font-display text-[18px] font-bold text-[#12211f]">
-            Masuk ibu balita
-          </h1>
-        </header>
-
-        <div className="relative overflow-hidden bg-[#e6f4f2] px-6 py-7 text-center">
-          <img
-            src={ibuDekor1}
-            alt=""
-            aria-hidden="true"
-            width="92"
-            height="92"
-            className="pointer-events-none absolute top-3 right-3 h-[92px] w-[92px] select-none"
-          />
-          <img
-            src={ibuDekor2}
-            alt=""
-            aria-hidden="true"
-            width="80"
-            height="80"
-            className="pointer-events-none absolute top-0 left-2 h-[80px] w-[80px] select-none"
-          />
-          <img
-            src={iconShieldBrand}
-            alt=""
-            width="48"
-            height="48"
-            className="relative z-10 mx-auto h-12 w-12"
-          />
-          <p className="relative z-10 mt-4 text-[14px] font-semibold text-[#3a4a47]">
-            Pantau tumbuh anak lewat kode OTP
-          </p>
-        </div>
-
-        <main className="flex-1 space-y-4 bg-[#f5f8f7] px-4 py-5 md:bg-white md:px-6 md:py-6">
-          <div>
-            <label
-              htmlFor="ibu-telepon"
-              className="mb-1.5 block text-[13px] font-semibold text-[#3a4a47]"
-            >
-              Nomor telepon wali
-            </label>
-            <div className="relative flex items-center">
-              <img
-                src={iconChat}
-                alt=""
-                aria-hidden="true"
-                width="20"
-                height="20"
-                className="pointer-events-none absolute left-3.5 h-5 w-5"
-              />
-              <input
-                id="ibu-telepon"
-                type="tel"
-                inputMode="numeric"
-                disabled
-                placeholder="Masukkan nomor HP wali (segera tersedia)"
-                className="block min-h-[48px] w-full rounded-[10px] border border-[#dde5e3] bg-white pr-3.5 pl-10 text-base text-[#12211f] disabled:bg-[#f5f8f7] disabled:opacity-75"
-              />
-            </div>
-          </div>
-
-          <AlertBanner
-            response={createLocalMeta({
-              success: true,
-              level: 'info',
-              code: 'PORTAL_IBU_COMING_SOON',
-              message:
-                'Verifikasi OTP WhatsApp untuk Portal Ibu sedang disiapkan dan akan segera aktif.',
-            })}
-          />
-
-          <div className="flex items-center gap-3 rounded-[14px] border border-[#1d5fa8]/35 bg-[#e1edfa] px-3.5 py-3.5">
-            <img
-              src={iconLockInfo}
-              alt=""
-              aria-hidden="true"
-              width="20"
-              height="20"
-              className="h-5 w-5 shrink-0"
-            />
-            <p className="text-[13px] font-medium text-[#3a4a47]">
-              Hanya data anak Anda yang dapat dilihat.
-            </p>
-          </div>
-
-          <Link
-            to="/login"
-            className="inline-flex min-h-[52px] w-full items-center justify-center rounded-[12px] bg-[#0b6b63] px-4 text-[15px] font-semibold text-white transition hover:bg-[#0f8077]"
-          >
-            Kembali ke Masuk Kader / Bidan
-          </Link>
-        </main>
-      </div>
-    </div>
   );
 }
 

@@ -93,3 +93,23 @@ export async function submitTindakLanjut(rujukanId, { status, catatan }) {
     },
   );
 }
+
+/**
+ * Meminta kode OTP 6 digit simulasi untuk Portal KMS Ibu (publik, anti-enumerasi).
+ */
+export async function requestIbuOtp(telepon) {
+  return apiRequest('/ibu/otp/request', {
+    method: 'POST',
+    body: JSON.stringify({ telepon }),
+  });
+}
+
+/**
+ * Memverifikasi kode OTP 6 digit dan mengambil ringkasan & kurva KMS anak milik wali.
+ */
+export async function verifyIbuOtp(telepon, otp) {
+  return apiRequest('/ibu/otp/verify', {
+    method: 'POST',
+    body: JSON.stringify({ telepon, otp }),
+  });
+}
