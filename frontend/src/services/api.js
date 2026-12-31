@@ -68,3 +68,28 @@ export async function apiRequest(path, options = {}) {
 export async function checkApiHealth() {
   return apiRequest('/health', { method: 'GET' });
 }
+
+/**
+ * Mengambil daftar tiket rujukan dalam cakupan posyandu kader/bidan binaan.
+ */
+export async function fetchRujukanList(params = {}) {
+  const search = new URLSearchParams();
+  if (params.status) search.set('status', String(params.status));
+  if (params.kode_tiket) search.set('kode_tiket', String(params.kode_tiket));
+  if (params.tertunda_only) search.set('tertunda_only', '1');
+  const qs = search.toString() ? `?${search.toString()}` : '';
+  return apiRequest(`/rujukan${qs}`, { method: 'GET' });
+}
+
+/**
+ * Menyimpan tindak lanjut & perubahan status rujukan (khusus bidan pembina).
+ */
+export async function submitTindakLanjut(rujukanId, { status, catatan }) {
+  return apiRequest(
+    `/rujukan/${encodeURIComponent(rujukanId)}/tindak-lanjut`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ status, catatan }),
+    },
+  );
+}
