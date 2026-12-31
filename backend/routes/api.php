@@ -3,6 +3,7 @@
 use App\Modules\Balita\Controllers\RiwayatController;
 use App\Modules\Audit\Controllers\AuditController;
 use App\Modules\Auth\Controllers\AuthController;
+use App\Modules\Auth\Controllers\IbuOtpController;
 use App\Modules\Auth\Controllers\KaderController;
 use App\Modules\Penimbangan\Controllers\SyncController;
 use App\Modules\Rujukan\Controllers\RujukanController;
@@ -31,8 +32,8 @@ Route::get('/health', static function () {
 });
 
 Route::post('/auth/login', [AuthController::class, 'login']);
-Route::post('/ibu/otp/request', static fn () => $stubResponse('POST /api/ibu/otp/request'));
-Route::post('/ibu/otp/verify', static fn () => $stubResponse('POST /api/ibu/otp/verify'));
+Route::post('/ibu/otp/request', [IbuOtpController::class, 'requestOtp']);
+Route::post('/ibu/otp/verify', [IbuOtpController::class, 'verifyOtp']);
 
 Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) {
     Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('role:kader,bidan');

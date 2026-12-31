@@ -89,6 +89,8 @@ npm run preview
 | **Kader Posyandu** | `kader01` | `Password123!` | Pencatatan penimbangan luring, sinkronisasi posyandu (`Posyandu Melati 01`), tiket QR, & ekspor SKDN. |
 | **Ibu Balita (Portal KMS)** | `081200000001` | OTP Simulasi (`MockWhatsappService`) | Melihat grafik KMS BB/U dan ringkasan pertumbuhan khusus anak yang terkait. |
 
+> **Membaca Kode OTP Simulasi (Portal Ibu `/ibu`):** Setelah meminta OTP pada nomor wali terdaftar, kode OTP 6 digit dicatat oleh `MockWhatsappService::kirimOtp()` di `backend/storage/logs/laravel.log` (cari baris `[MockWA] Simulasi pengiriman OTP portal ibu.` lalu baca nilai `otp_preview`). Kode OTP berlaku **5 menit**, dengan batas maksimal **3 permintaan/jam** dan **3 kali salah verifikasi** per kode.
+
 ---
 
 ## Dokumen & Sumber Diagram
