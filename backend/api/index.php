@@ -1,5 +1,9 @@
 <?php
 
+// Cegah Symfony/Laravel memotong prefix "/api" karena entrypoint Vercel berada di api/index.php
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+
 // Siapkan direktori writable /tmp untuk serverless read-only filesystem Vercel
 $tmpDirs = [
     '/tmp/storage/framework/cache/data',
