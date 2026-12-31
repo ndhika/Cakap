@@ -9,7 +9,11 @@ class AntropometriServiceTest extends TestCase
 {
     private AntropometriService $service;
 
-    /** @var array<int, array<string, mixed>> */
+    /**
+     * Sampel baris tabel acuan Permenkes No. 2/2020 untuk uji deterministik pendekatan 1-SD & paritas JS <-> PHP.
+     *
+     * @var array<int, array<string, mixed>>
+     */
     private array $standarPmkTest = [
         // BB/U Laki-laki
         ['indeks' => 'BB_U', 'jenis_kelamin' => 'L', 'nilai_acuan' => 6, 'sd_min3' => 5.7, 'sd_min2' => 6.4, 'sd_min1' => 7.1, 'median' => 7.9, 'sd_plus1' => 8.8, 'sd_plus2' => 9.8, 'sd_plus3' => 10.9, 'versi' => 'PMK-2-2020'],

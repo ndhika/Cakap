@@ -4,18 +4,25 @@ Dokumen ini menjadi acuan verifikasi kualitas pra-Gate 3 (G3) dan demo UAS untuk
 
 ---
 
-## 1. Ringkasan Target & Verifikasi NFR Otomatis
+## 1. Ringkasan Target & Status Verifikasi NFR
 
-| Kode | Parameter | Target | Metode Uji | Hasil / Bukti |
+| Kode | Parameter | Target | Metode Uji | Status & Bukti Aktual |
 |---|---|---|---|---|
-| `REQ-D06` | Retensi data pertumbuhan | Default `60` bulan, konfigurabel `60..300` bulan (25 tahun), tanpa auto-delete | `config/cakap.php` + `RetentionPolicy` + `SecurityIdorSuiteTest` | Lulus (`auto_purge_enabled = false`, tolak `< 60` dan `> 300`) |
-| `REQ-N07` | Keamanan Anti-IDOR & RBAC | `>= 10` skenario lintas hak & lintas posyandu wajib `403` / `401` | `php artisan test --filter=SecurityIdorSuiteTest` | Lulus (`18` skenario lintas peran/wilayah + envelope `meta`) |
-| `REQ-N09` | Backup terenkripsi & pemulihan | Enkripsi `AES-256-GCM`, RPO `<= 24` jam, restore `100%` baris identik | `php artisan cakap:backup` & `--restore` | Lulus (11 tabel domain 100% identik, 0 teks polos di `.enc`) |
-| `REQ-N05` | Kalkulasi Z-score di klien | `<= 1` detik per penimbangan | `node --test src/engine/antropometri.test.mjs` | Lulus (`<= 50 ms` rata-rata 100 iterasi) |
-| `REQ-N01` | Ukuran bundel PWA | Total precache `<= 5 MB` | `npm run build` di `frontend/` | Lulus (`2.18 MB` precache; `jspdf` & `xlsx` lazy-loaded) |
-| `REQ-N01` | Muat awal pada Slow 3G | `<= 8` detik (first load & cold reload) | Chrome DevTools Network -> **Slow 3G** (lihat Bagian 2) | Diisi saat uji lapangan / demo |
-| `REQ-N02` | Ketahanan Offline & Force-Close | `0` data hilang saat tab ditutup paksa & `0` duplikat saat sync | Prosedur Bagian 3 | Diisi saat uji lapangan / demo |
-| `REQ-N08` | Uji Kegunaan 5 Wakil Pengguna | Pelatihan `<= 15` mnt, input timbang median `<= 45` dtk, `>= 4/5` lulus tugas pertama | Lembar Tugas Bagian 4 | Diisi saat sesi uji 5 responden |
+| `REQ-D06` | Retensi data pertumbuhan | Default `60` bulan, konfigurabel `60..300` bulan (25 tahun), tanpa auto-delete | `config/cakap.php` + `RetentionPolicy` + `SecurityIdorSuiteTest` | **Terverifikasi Uji Lokal** (SQLite in-memory: `auto_purge_enabled = false`, tolak `< 60` dan `> 300`) |
+| `REQ-N07` | Keamanan Anti-IDOR & RBAC | `>= 10` skenario lintas hak & lintas posyandu wajib `403` / `401` | `php artisan test --filter=SecurityIdorSuiteTest` | **Terverifikasi Uji Lokal** (SQLite in-memory: `18` skenario lintas peran/wilayah mengembalikan `403`/`401` ber-envelope `meta`) |
+| `REQ-N09` | Backup terenkripsi & pemulihan | Enkripsi `AES-256-GCM`, target RPO `<= 24` jam, restore baris identik | `php artisan cakap:backup` & `--restore` | **Terverifikasi Uji Lokal** (SQLite lokal: 11 tabel cocok saat restore, 0 teks polos di `.enc`; jadwal harian bergantung cron server) |
+| `REQ-N05` | Kalkulasi penapisan Z-score di klien | `<= 1` detik per penimbangan | `node --test src/engine/antropometri.test.mjs` | **Terverifikasi Uji Lokal (Mesin Dev)** (`< 50 ms` rata-rata 100 iterasi di Node.js untuk pendekatan 1-SD; belum diukur di HP Android RAM 2 GB) |
+| `REQ-N01` | Ukuran bundel precache PWA | Total precache `<= 5 MB` | `npm run build` di `frontend/` | **Terverifikasi Build Lokal** (`~2,18 MB` precache aset statis; `jspdf` & `xlsx` dipisah ke chunk dinamis) |
+| `REQ-N01` | Muat awal pada Slow 3G | `<= 8` detik (first load & cold reload) | Chrome DevTools Network -> **Slow 3G** (Bagian 2) | **Belum Diukur** (menunggu uji jaringan/perangkat) |
+| `REQ-N02` | Ketahanan Offline & Force-Close | `0` data hilang saat tab ditutup paksa & `0` duplikat saat sync | Prosedur Bagian 3 | **Belum Diukur** (menunggu uji perangkat/demo) |
+| `REQ-N08` | Uji Kegunaan 5 Wakil Pengguna | Pelatihan `<= 15` mnt, input timbang median `<= 45` dtk, `>= 4/5` lulus tugas pertama | Lembar Tugas Bagian 5 | **Belum Diukur** (menunggu sesi uji 5 responden) |
+
+### 1.1 Catatan Batasan Metodologi & Lingkungan Uji
+Rincian lengkap tersedia di [`docs/batasan_teknis_zscore.md`](batasan_teknis_zscore.md). Ringkasnya:
+- Perhitungan Z-score menggunakan **pendekatan linier 1-SD** berbasis kolom `median`, `sd_min1`, dan `sd_plus1` (bukan rumus klinis WHO Anthro LMS), dan dimaksudkan hanya untuk **penapisan awal posyandu (bukan diagnosis medis)**.
+- Tabel acuan lokal (`848` baris) memakai interval **`0,5 cm`** pada `BB/PB` (`45,0-110,0 cm`) dan `BB/TB` (`65,0-120,0 cm`).
+- Mode luring membutuhkan **minimal 1 kali login saat online** agar `IndexedDB` (`Dexie.js`) terisi data posyandu dan tabel acuan; `Service Worker` hanya menyimpan aset statis aplikasi.
+- Pengiriman tiket WhatsApp dan kode OTP Portal Ibu masih berupa **simulasi log server (`MockWhatsappService`)**, dan pengujian backend berjalan pada **SQLite 3** (bukan uji beban produksi MySQL 8).
 
 ---
 
@@ -38,7 +45,7 @@ Dokumen ini menjadi acuan verifikasi kualitas pra-Gate 3 (G3) dan demo UAS untuk
    - Percobaan 2: `_____ detik`
    - Percobaan 3: `_____ detik`
    - Median: `_____ detik` (Lulus jika `<= 8.0` detik).
-4. Matikan **Disable cache**, muat ulang sekali lagi untuk memastikan Service Worker melayani aset dari cache lokal secara instan.
+4. Matikan **Disable cache**, muat ulang sekali lagi untuk memastikan Service Worker melayani aset statis dari cache lokal tanpa mengunduh ulang bundel utama.
 
 ---
 

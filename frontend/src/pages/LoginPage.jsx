@@ -121,8 +121,8 @@ export default function LoginPage() {
     : null;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-start bg-[#f5f8f7] md:justify-center md:px-6 md:py-10">
-      <div className="flex min-h-screen w-full flex-col bg-white md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#dde5e3] md:shadow-[0_14px_36px_rgba(18,33,31,0.07)] lg:grid lg:max-w-[880px] lg:grid-cols-12">
+    <div className="cakap-canvas flex min-h-screen flex-col items-center justify-start md:justify-center md:px-6 md:py-10">
+      <div className="flex min-h-screen w-full flex-col bg-white md:min-h-0 md:max-w-[520px] md:overflow-hidden md:rounded-[24px] md:border md:border-[#cddcd9] md:shadow-[0_16px_40px_rgba(6,61,56,0.12)] lg:grid lg:max-w-[880px] lg:grid-cols-12">
         {/* Panel Brand: hero atas di ponsel/tablet, panel kiri di laptop/desktop */}
         <header className="relative shrink-0 overflow-hidden bg-[#0b6b63] px-6 pt-8 pb-14 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:px-8 lg:py-10">
           <img
@@ -168,6 +168,9 @@ export default function LoginPage() {
               Catat timbangan balita, tandai yang perlu dirujuk. Tuntas di satu
               layar.
             </p>
+            <span className="mt-3.5 inline-flex rounded-full bg-[#f2a93b] px-3 py-1 text-[12px] font-extrabold text-[#10211f]">
+              Posyandu Offline-First
+            </span>
           </div>
 
           <div className="relative z-10 mt-10 hidden items-start gap-3 rounded-[14px] bg-white/12 px-4 py-3.5 lg:flex">

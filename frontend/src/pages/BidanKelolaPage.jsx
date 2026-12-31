@@ -238,7 +238,7 @@ export default function BidanKelolaPage({ initialTab = 'kader' }) {
       <div
         role="tablist"
         aria-label="Pengelolaan akun dan audit"
-        className="inline-grid w-full grid-cols-2 gap-1 rounded-[12px] border border-[#dde5e3] bg-white p-1 sm:w-auto"
+        className="inline-grid w-full grid-cols-2 gap-1.5 rounded-[14px] border border-[#cddcd9] bg-white p-1.5 shadow-[0_2px_8px_rgba(16,33,31,0.04)] sm:w-auto"
       >
         {[
           ['kader', `Akun kader (${kaderList.length})`],
@@ -252,10 +252,10 @@ export default function BidanKelolaPage({ initialTab = 'kader' }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTab(tabKey)}
-              className={`min-h-11 rounded-[9px] px-4 text-[14px] font-semibold transition ${
+              className={`min-h-11 rounded-[10px] px-4 text-[14px] font-semibold transition ${
                 selected
-                  ? 'bg-[#e6f4f2] text-[#0b6b63]'
-                  : 'text-[#5f6f6c] hover:text-[#12211f]'
+                  ? 'bg-[#0b6b63] text-white shadow-xs'
+                  : 'text-[#516360] hover:bg-[#e6f4f2] hover:text-[#10211f]'
               }`}
             >
               {label}

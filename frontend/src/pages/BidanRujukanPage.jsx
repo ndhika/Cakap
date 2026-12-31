@@ -8,6 +8,7 @@ import {
   submitTindakLanjut,
 } from '../services/api.js';
 import { normalizeApiError } from '../services/auth.js';
+import { humanizeComparisonText } from '../utils/uiCopy.js';
 
 const STATUS_TABS = [
   { key: 'diterbitkan', label: 'Terbit' },
@@ -291,127 +292,140 @@ export default function BidanRujukanPage() {
   return (
     <div className="space-y-4">
       {/* Header & Aksi Cepat */}
-      <section className="rounded-[16px] border border-[#dde5e3] bg-white p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h1 className="font-display text-[20px] font-bold text-[#12211f]">
-              Daftar Rujukan (Bidan Desa)
-            </h1>
-            <p className="mt-0.5 text-[13px] text-[#5f6f6c]">
-              Rujukan masuk posyandu binaan (urut umur tiket terlama, bebas NIK)
-            </p>
-          </div>
+      <section className="overflow-hidden rounded-[18px] border border-[#cddcd9] bg-white shadow-[0_2px_10px_rgba(16,33,31,0.04)]">
+        <div className="relative overflow-hidden bg-[#084f49] px-4 py-4 text-white sm:px-5">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-[#f2a93b]/25"
+          />
+          <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-display text-[19px] font-extrabold text-white sm:text-[20px]">
+                Daftar Rujukan Posyandu Binaan
+              </h2>
+              <p className="mt-0.5 text-[12.5px] text-[#cce9e5]">
+                Urut dari umur tiket terlama, tanpa menampilkan NIK
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setScannerOpen(true)}
-              className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#0b6b63] px-4 text-[14px] font-semibold text-white transition hover:bg-[#0f8077]"
-            >
-              Pindai QR Tiket
-            </button>
-            <button
-              type="button"
-              onClick={() => loadTickets({ preferredId: selectedId })}
-              disabled={loadingState === 'loading'}
-              className="inline-flex min-h-11 items-center justify-center rounded-[12px] border border-[#dde5e3] bg-white px-4 text-[14px] font-semibold text-[#3a4a47] transition hover:border-[#0b6b63] disabled:opacity-60"
-            >
-              Muat ulang
-            </button>
-          </div>
-        </div>
-
-        {/* Ringkasan & Pencarian Kode Tiket */}
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-[#e6f4f2] px-3 py-1 text-[12px] font-semibold text-[#0b6b63]">
-              Total: {tickets.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setOnlyTertunda((prev) => !prev);
-                setActiveTab('diterbitkan');
-              }}
-              className={`inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[12px] font-bold transition ${
-                onlyTertunda
-                  ? 'bg-[#b3261e] text-white'
-                  : totalTertunda > 0
-                    ? 'bg-[#fbe4e1] text-[#b3261e] ring-1 ring-[#b3261e]/35 hover:bg-[#b3261e] hover:text-white'
-                    : 'bg-[#f5f8f7] text-[#5f6f6c] ring-1 ring-[#dde5e3]'
-              }`}
-            >
-              TERTUNDA (&gt; 7 hr): {totalTertunda}
-            </button>
-          </div>
-
-          <form onSubmit={handleSearchSubmit} className="flex w-full gap-2 sm:w-auto">
-            <input
-              type="text"
-              aria-label="Cari kode tiket rujukan"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value.toUpperCase())}
-              placeholder="Cari kode_tiket (TKT-...)"
-              className="min-h-11 flex-1 rounded-[10px] border border-[#dde5e3] bg-white px-3 font-mono text-[13px] text-[#12211f] uppercase placeholder:font-sans placeholder:normal-case placeholder:text-[#5f6f6c]/75 focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none sm:w-56"
-            />
-            <button
-              type="submit"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] border border-[#0b6b63] bg-white px-3.5 text-[13px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2]"
-            >
-              Cari
-            </button>
-            {(appliedSearch || onlyTertunda) && (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={handleResetSearch}
-                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] border border-[#dde5e3] bg-white px-3 text-[13px] font-semibold text-[#5f6f6c] hover:text-[#12211f]"
+                onClick={() => setScannerOpen(true)}
+                className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#f2a93b] px-4 text-[14px] font-extrabold text-[#10211f] shadow-xs transition hover:bg-[#f5b654]"
               >
-                Reset
+                Pindai QR Tiket
               </button>
-            )}
-          </form>
+              <button
+                type="button"
+                onClick={() => loadTickets({ preferredId: selectedId })}
+                disabled={loadingState === 'loading'}
+                className="inline-flex min-h-11 items-center justify-center rounded-[12px] border border-white/25 bg-white/12 px-4 text-[14px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+              >
+                Muat ulang
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Tab Filter Status */}
-        <div
-          role="tablist"
-          aria-label="Filter status rujukan"
-          className="mt-4 flex flex-wrap gap-2"
-        >
-          {STATUS_TABS.map((tab) => {
-            const count =
-              tab.key === 'semua'
-                ? tickets.length
-                : summary?.by_status?.[tab.key] ??
-                  tickets.filter((t) => t.status === tab.key).length;
-            const selected = activeTab === tab.key;
-            return (
+        <div className="p-4 sm:p-5">
+          {/* Ringkasan & Pencarian Kode Tiket */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex min-h-9 items-center rounded-full border border-[#9fd8d1] bg-[#e6f4f2] px-3 py-1 text-[12.5px] font-semibold text-[#063d38]">
+                Total tiket: {tickets.length}
+              </span>
               <button
-                key={tab.key}
                 type="button"
-                role="tab"
-                aria-selected={selected}
                 onClick={() => {
-                  setActiveTab(tab.key);
-                  if (tab.key !== 'diterbitkan') setOnlyTertunda(false);
+                  setOnlyTertunda((prev) => !prev);
+                  setActiveTab('diterbitkan');
                 }}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border px-3.5 text-[13px] font-semibold transition ${
-                  selected
-                    ? 'border-[#0b6b63] bg-[#e6f4f2] text-[#0b6b63]'
-                    : 'border-[#dde5e3] bg-[#f5f8f7] text-[#3a4a47] hover:border-[#0b6b63]/50'
+                className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-1 text-[12.5px] font-bold transition ${
+                  onlyTertunda
+                    ? 'bg-[#a31e16] text-white'
+                    : totalTertunda > 0
+                      ? 'bg-[#fde5e3] text-[#a31e16] ring-1 ring-[#f0b4ae] hover:bg-[#a31e16] hover:text-white'
+                      : 'bg-[#f2f7f5] text-[#516360] ring-1 ring-[#cddcd9]'
                 }`}
               >
-                <span>{tab.label}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                    selected ? 'bg-[#0b6b63] text-white' : 'bg-white text-[#5f6f6c]'
+                Tertunda lebih dari 7 hari: {totalTertunda}
+              </button>
+            </div>
+
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex w-full gap-2 sm:w-auto"
+            >
+              <input
+                type="text"
+                aria-label="Cari kode tiket rujukan"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value.toUpperCase())}
+                placeholder="Ketik kode tiket (mis. TKT-7F3A12)"
+                className="min-h-11 flex-1 rounded-[10px] border border-[#cddcd9] bg-white px-3 font-mono text-base text-[#10211f] uppercase placeholder:font-sans placeholder:text-[13px] placeholder:normal-case placeholder:text-[#516360]/75 focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none sm:w-64"
+              />
+              <button
+                type="submit"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] bg-[#0b6b63] px-4 text-[13px] font-semibold text-white transition hover:bg-[#0f8077]"
+              >
+                Cari
+              </button>
+              {(appliedSearch || onlyTertunda) && (
+                <button
+                  type="button"
+                  onClick={handleResetSearch}
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[10px] border border-[#cddcd9] bg-white px-3 text-[13px] font-semibold text-[#516360] hover:text-[#10211f]"
+                >
+                  Reset
+                </button>
+              )}
+            </form>
+          </div>
+
+          {/* Tab Filter Status */}
+          <div
+            role="tablist"
+            aria-label="Filter status rujukan"
+            className="mt-4 flex flex-wrap gap-2"
+          >
+            {STATUS_TABS.map((tab) => {
+              const count =
+                tab.key === 'semua'
+                  ? tickets.length
+                  : summary?.by_status?.[tab.key] ??
+                    tickets.filter((t) => t.status === tab.key).length;
+              const selected = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => {
+                    setActiveTab(tab.key);
+                    if (tab.key !== 'diterbitkan') setOnlyTertunda(false);
+                  }}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border px-3.5 text-[13px] font-semibold transition ${
+                    selected
+                      ? 'border-[#0b6b63] bg-[#0b6b63] text-white shadow-xs'
+                      : 'border-[#cddcd9] bg-[#f2f7f5] text-[#2f423f] hover:border-[#0b6b63]/50 hover:bg-white'
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      selected
+                        ? 'bg-[#f2a93b] text-[#10211f]'
+                        : 'bg-white text-[#516360]'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -460,38 +474,38 @@ export default function BidanRujukanPage() {
               const statusInfo = STATUS_META[ticket.status] || STATUS_META.diterbitkan;
               const borderClass = ticket.is_tertunda
                 ? isSelected
-                  ? 'border-[#b3261e] ring-2 ring-[#b3261e]/25'
-                  : 'border-[#b3261e]'
+                  ? 'border-[#a31e16] bg-[#fff7f6] ring-2 ring-[#a31e16]/20'
+                  : 'border-[#f0b4ae] bg-white hover:border-[#a31e16]'
                 : isSelected
-                  ? 'border-[#0b6b63] ring-2 ring-[#0b6b63]/20'
-                  : 'border-[#dde5e3] hover:border-[#0b6b63]/60';
+                  ? 'border-[#0b6b63] bg-[#e6f4f2]/70 ring-2 ring-[#0b6b63]/20'
+                  : 'border-[#cddcd9] bg-white hover:border-[#0b6b63]/60';
 
               return (
                 <button
                   key={ticket.rujukan_id}
                   type="button"
                   onClick={() => setSelectedId(ticket.rujukan_id)}
-                  className={`w-full rounded-[14px] border bg-white p-4 text-left transition ${borderClass}`}
+                  className={`w-full rounded-[14px] border p-4 text-left shadow-[0_1px_4px_rgba(16,33,31,0.03)] transition ${borderClass}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-mono text-[14px] font-bold text-[#12211f]">
+                      <p className="font-mono text-[14px] font-bold text-[#10211f]">
                         {ticket.kode_tiket}{' '}
-                        <span className="font-sans font-semibold text-[#3a4a47]">
+                        <span className="font-sans font-semibold text-[#2f423f]">
                           {ticket.inisial_balita} ({ticket.umur_bulan} bln)
                         </span>
                       </p>
-                      <p className="mt-0.5 text-[12px] text-[#5f6f6c]">
+                      <p className="mt-0.5 text-[12px] text-[#516360]">
                         {ticket.posyandu_nama}
                       </p>
                     </div>
-                    <span className="shrink-0 text-[12px] font-semibold text-[#5f6f6c]">
+                    <span className="shrink-0 rounded-md bg-[#f2f7f5] px-2 py-0.5 text-[12px] font-semibold text-[#516360]">
                       {formatAgeLabel(ticket)}
                     </span>
                   </div>
 
-                  <p className="mt-2 text-[13px] font-medium text-[#12211f]">
-                    {ticket.alasan}
+                  <p className="mt-2 text-[13px] font-medium text-[#10211f]">
+                    {humanizeComparisonText(ticket.alasan)}
                   </p>
 
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -502,8 +516,8 @@ export default function BidanRujukanPage() {
                     </span>
 
                     {ticket.is_tertunda && (
-                      <span className="inline-flex items-center rounded-[6px] bg-[#b3261e] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
-                        TERTUNDA
+                      <span className="inline-flex items-center rounded-[6px] bg-[#a31e16] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
+                        Tertunda
                       </span>
                     )}
                   </div>
@@ -571,9 +585,9 @@ export default function BidanRujukanPage() {
                   </p>
                 </div>
                 <div className="sm:col-span-3">
-                  <p className="text-[12px] text-[#5f6f6c]">Alasan Rujukan</p>
-                  <p className="mt-0.5 font-semibold text-[#12211f]">
-                    {selectedTicket.alasan}
+                  <p className="text-[12px] text-[#516360]">Alasan Rujukan</p>
+                  <p className="mt-0.5 font-semibold text-[#10211f]">
+                    {humanizeComparisonText(selectedTicket.alasan)}
                   </p>
                 </div>
               </div>
@@ -584,7 +598,7 @@ export default function BidanRujukanPage() {
                   <div>
                     <label
                       htmlFor="catatan-tindak-lanjut"
-                      className="mb-1.5 block text-[13px] font-semibold text-[#12211f]"
+                      className="mb-1.5 block text-[13px] font-semibold text-[#10211f]"
                     >
                       Catatan tindak lanjut &amp; intervensi gizi (khusus Bidan):
                     </label>
@@ -594,8 +608,8 @@ export default function BidanRujukanPage() {
                       value={catatan}
                       disabled={submitting}
                       onChange={(e) => setCatatan(e.target.value)}
-                      placeholder="Konfirmasi ukur ulang; konseling MPASI & PMT-P dijadwalkan..."
-                      className="block w-full rounded-[10px] border border-[#dde5e3] bg-white px-3.5 py-2.5 text-[14px] text-[#12211f] placeholder:text-[#5f6f6c]/75 focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
+                      placeholder="Tuliskan hasil pemeriksaan klinis dan rencana intervensi gizi..."
+                      className="block w-full rounded-[12px] border border-[#cddcd9] bg-white px-3.5 py-2.5 text-base text-[#10211f] placeholder:text-[#516360]/75 focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f2f7f5]"
                     />
                   </div>
 
@@ -603,7 +617,7 @@ export default function BidanRujukanPage() {
                     <div className="flex-1">
                       <label
                         htmlFor="status-rujukan-baru"
-                        className="mb-1.5 block text-[13px] font-semibold text-[#12211f]"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#10211f]"
                       >
                         Status baru:
                       </label>
@@ -612,7 +626,7 @@ export default function BidanRujukanPage() {
                         value={nextStatus}
                         disabled={submitting}
                         onChange={(e) => setNextStatus(e.target.value)}
-                        className="min-h-11 w-full rounded-[10px] border border-[#dde5e3] bg-white px-3 text-[14px] font-medium text-[#12211f] focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f5f8f7]"
+                        className="min-h-12 w-full rounded-[12px] border border-[#cddcd9] bg-white px-3 text-base font-medium text-[#10211f] focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none disabled:bg-[#f2f7f5]"
                       >
                         {selectedTicket.allowed_next_statuses.map((st) => (
                           <option key={st} value={st}>
@@ -625,9 +639,9 @@ export default function BidanRujukanPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#0b6b63] px-6 text-[14px] font-bold text-white transition hover:bg-[#0f8077] disabled:opacity-60 sm:w-auto"
+                      className="inline-flex min-h-12 items-center justify-center rounded-[12px] bg-[#0b6b63] px-6 text-[14px] font-bold text-white transition hover:bg-[#0f8077] disabled:opacity-60 sm:w-auto"
                     >
-                      {submitting ? 'Menyimpan...' : 'SIMPAN'}
+                      {submitting ? 'Menyimpan...' : 'Simpan tindak lanjut'}
                     </button>
                   </div>
                 </form>

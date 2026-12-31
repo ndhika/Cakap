@@ -12,17 +12,17 @@
 panjang / tinggi badan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="335" y="246" width="280" height="56" as="geometry"/></mxCell>
       <mxCell id="t4" value="4. Input satu layar lalu Simpan
 (target median &lt;= 45 detik)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="326" width="280" height="68" as="geometry"/></mxCell>
-      <mxCell id="t5" value="5. Sistem hitung Z-score,
+      <mxCell id="t5" value="5. Penapisan awal Z-score 1-SD,
 N/T, 2T &amp; 4 aturan rujukan
-otomatis (&lt;= 1 detik, luring)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="418" width="280" height="74" as="geometry"/></mxCell>
+(target &lt;= 1 dtk, bukan diagnosis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="418" width="280" height="74" as="geometry"/></mxCell>
       <mxCell id="t7" value="7. Terbitkan tiket rujukan
 digital (inisial, tanpa NIK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="620" width="280" height="62" as="geometry"/></mxCell>
-      <mxCell id="t8" value="8. Bagikan via WhatsApp
-atau tampilkan QR luring" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="706" width="280" height="64" as="geometry"/></mxCell>
+      <mxCell id="t8" value="8. Bagikan via WA (simulasi)
+atau tampilkan QR di perangkat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="706" width="280" height="64" as="geometry"/></mxCell>
       <mxCell id="t9" value="9. Pulang; terima penyuluhan
 gizi (status tetap privat)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;" vertex="1" parent="1"><mxGeometry x="20" y="620" width="260" height="66" as="geometry"/></mxCell>
-      <mxCell id="t10" value="10. HP sinkron otomatis saat
-sinyal kembali (&lt;= 5 menit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="800" width="280" height="68" as="geometry"/></mxCell>
+      <mxCell id="t10" value="10. Sinkron otomatis saat online
+(target &lt;= 5 menit / 200 data)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="335" y="800" width="280" height="68" as="geometry"/></mxCell>
       <mxCell id="t11" value="11. Terima daftar rujukan
 masuk (&lt;= 24 jam pasca-sinkron)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F4EA;strokeColor=#1E7E34;" vertex="1" parent="1"><mxGeometry x="685" y="800" width="270" height="68" as="geometry"/></mxCell>
       <mxCell id="t12" value="12. Konfirmasi klinis &amp; catat

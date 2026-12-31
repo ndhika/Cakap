@@ -6,8 +6,9 @@ use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Layanan perhitungan antropometri server-side (Permenkes No. 2/2020)
- * bersifat pure/stateless untuk verifikasi ulang saat sinkronisasi antrean luring.
+ * Layanan penapisan antropometri server-side (pendekatan linier 1-SD dari tabel
+ * Permenkes No. 2/2020, bukan rumus klinis WHO LMS) bersifat pure/stateless
+ * untuk verifikasi ulang saat sinkronisasi antrean luring.
  */
 class AntropometriService
 {
@@ -159,6 +160,7 @@ class AntropometriService
         return $exactMatch ?? $nearestHalfMatch;
     }
 
+    // shortcut: pendekatan linier 1-SD & tabel BB/PB-BB/TB step 0.5 cm untuk skrining awal posyandu; gunakan rumus WHO LMS step 0.1 cm bila ditingkatkan ke evaluasi klinis.
     public function hitungZScore(?float $nilai, ?float $median, ?float $sdMin1, ?float $sdPlus1): ?float
     {
         if ($nilai === null || $median === null || !is_finite($nilai) || !is_finite($median)) {

@@ -286,102 +286,118 @@ export default function RekapSkdnPage({ role = 'kader' }) {
   return (
     <div className="space-y-4">
       {/* Header Periode & Tombol Ekspor */}
-      <section className="rounded-[16px] border border-[#dde5e3] bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center rounded-[12px] border border-[#dde5e3] bg-[#f5f8f7] p-1">
-              <button
-                type="button"
-                aria-label="Bulan sebelumnya"
-                onClick={() => setPeriode((p) => geserPeriode(p, -1))}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] text-[16px] font-bold text-[#3a4a47] transition hover:bg-white hover:text-[#0b6b63]"
-              >
-                &lsaquo;
-              </button>
-              <span className="min-w-[148px] px-3 text-center font-display text-[15px] font-bold text-[#12211f]">
-                {formatLabelPeriode(periode)}
-              </span>
-              <button
-                type="button"
-                aria-label="Bulan berikutnya"
-                onClick={() => setPeriode((p) => geserPeriode(p, 1))}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[8px] text-[16px] font-bold text-[#3a4a47] transition hover:bg-white hover:text-[#0b6b63]"
-              >
-                &rsaquo;
-              </button>
+      <section className="overflow-hidden rounded-[18px] border border-[#cddcd9] bg-white shadow-[0_2px_10px_rgba(16,33,31,0.04)]">
+        <div className="relative overflow-hidden bg-[#084f49] px-4 py-4 text-white sm:px-5">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-8 -right-6 h-24 w-24 rounded-full bg-[#f2a93b]/25"
+          />
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-[19px] font-extrabold text-white">
+                Rekap Bulanan SKDN
+              </h2>
+              <p className="mt-0.5 text-[12.5px] text-[#cce9e5]">
+                Wilayah:{' '}
+                <strong className="font-semibold text-white">
+                  {displayPosyanduNama}
+                </strong>{' '}
+                &middot; Agregat S, K, D, N bebas NIK
+              </p>
             </div>
 
-            {isBidan && posyanduRows.length > 0 && (
-              <div>
-                <label htmlFor="skdn-posyandu-filter" className="sr-only">
-                  Filter posyandu
-                </label>
-                <select
-                  id="skdn-posyandu-filter"
-                  name="posyandu_id"
-                  value={selectedPosyanduId}
-                  onChange={(e) => setSelectedPosyanduId(e.target.value)}
-                  className="min-h-[48px] rounded-[10px] border border-[#dde5e3] bg-white px-3 text-base text-[#12211f] focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none"
-                >
-                  <option value="">Seluruh posyandu binaan</option>
-                  {posyanduRows.map((row) => (
-                    <option key={row.posyandu_id} value={row.posyandu_id}>
-                      {row.posyandu_nama}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            {sudahDiekspor ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dff3e7] px-3 py-1 text-[12px] font-bold text-[#176839]">
+                <img
+                  src={iconCheckNormal}
+                  alt=""
+                  width="14"
+                  height="14"
+                  className="h-3.5 w-3.5"
+                />
+                Sudah diekspor
+                {terakhirEkspor ? ` (${formatWaktuSingkat(terakhirEkspor)})` : ''}
+              </span>
+            ) : (
+              <span className="rounded-full bg-[#fef0d5] px-3 py-1 text-[12px] font-bold text-[#7a4d00]">
+                Belum diekspor periode ini
+              </span>
             )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex">
-            <button
-              type="button"
-              disabled={loadState !== 'ready' || exportingFormat !== null}
-              onClick={() => handleExport('pdf')}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[12px] bg-[#0b6b63] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0f8077] disabled:opacity-60"
-            >
-              <span>
-                {exportingFormat === 'pdf' ? 'Membuat PDF...' : 'Ekspor PDF'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              disabled={loadState !== 'ready' || exportingFormat !== null}
-              onClick={() => handleExport('xlsx')}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[12px] border-[1.5px] border-[#0b6b63] bg-white px-5 text-[15px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2] disabled:opacity-60"
-            >
-              <span>
-                {exportingFormat === 'xlsx'
-                  ? 'Membuat Excel...'
-                  : 'Ekspor Excel'}
-              </span>
-            </button>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#dde5e3] pt-3 text-[13px] text-[#5f6f6c]">
-          <span>
-            Wilayah: <strong className="text-[#12211f]">{displayPosyanduNama}</strong>
-          </span>
-          {sudahDiekspor ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e3f4ea] px-2.5 py-0.5 text-[12px] font-semibold text-[#1e7b46]">
-              <img
-                src={iconCheckNormal}
-                alt=""
-                width="14"
-                height="14"
-                className="h-3.5 w-3.5"
-              />
-              Sudah diekspor
-              {terakhirEkspor ? ` (${formatWaktuSingkat(terakhirEkspor)})` : ''}
-            </span>
-          ) : (
-            <span className="text-[12px] text-[#5f6f6c]">
-              Belum diekspor untuk periode ini
-            </span>
-          )}
+        <div className="p-4 sm:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-[12px] border border-[#cddcd9] bg-[#f2f7f5] p-1">
+                <button
+                  type="button"
+                  onClick={() => setPeriode((p) => geserPeriode(p, -1))}
+                  className="inline-flex min-h-11 items-center justify-center rounded-[8px] px-3 text-[13px] font-semibold text-[#2f423f] transition hover:bg-white hover:text-[#0b6b63]"
+                >
+                  Bulan lalu
+                </button>
+                <span className="min-w-[138px] px-2 text-center font-display text-[15px] font-bold text-[#10211f]">
+                  {formatLabelPeriode(periode)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPeriode((p) => geserPeriode(p, 1))}
+                  className="inline-flex min-h-11 items-center justify-center rounded-[8px] px-3 text-[13px] font-semibold text-[#2f423f] transition hover:bg-white hover:text-[#0b6b63]"
+                >
+                  Bulan depan
+                </button>
+              </div>
+
+              {isBidan && posyanduRows.length > 0 && (
+                <div>
+                  <label htmlFor="skdn-posyandu-filter" className="sr-only">
+                    Filter posyandu
+                  </label>
+                  <select
+                    id="skdn-posyandu-filter"
+                    name="posyandu_id"
+                    value={selectedPosyanduId}
+                    onChange={(e) => setSelectedPosyanduId(e.target.value)}
+                    className="min-h-[48px] rounded-[10px] border border-[#cddcd9] bg-white px-3 text-base text-[#10211f] focus:border-[#0b6b63] focus:ring-2 focus:ring-[#0b6b63]/20 focus:outline-none"
+                  >
+                    <option value="">Seluruh posyandu binaan</option>
+                    {posyanduRows.map((row) => (
+                      <option key={row.posyandu_id} value={row.posyandu_id}>
+                        {row.posyandu_nama}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex">
+              <button
+                type="button"
+                disabled={loadState !== 'ready' || exportingFormat !== null}
+                onClick={() => handleExport('pdf')}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[12px] bg-[#0b6b63] px-5 text-[14.5px] font-semibold text-white transition hover:bg-[#0f8077] disabled:opacity-60"
+              >
+                <span>
+                  {exportingFormat === 'pdf' ? 'Membuat PDF...' : 'Ekspor PDF'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={loadState !== 'ready' || exportingFormat !== null}
+                onClick={() => handleExport('xlsx')}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[12px] border border-[#0b6b63] bg-white px-5 text-[14.5px] font-semibold text-[#0b6b63] transition hover:bg-[#e6f4f2] disabled:opacity-60"
+              >
+                <span>
+                  {exportingFormat === 'xlsx'
+                    ? 'Membuat Excel...'
+                    : 'Ekspor Excel'}
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -430,22 +446,48 @@ export default function RekapSkdnPage({ role = 'kader' }) {
             className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
           >
             {[
-              ['S · Sasaran', ringkasan.s, 'balita usia 0-60 bln'],
-              ['K · Punya KMS', ringkasan.k, 'dari seluruh sasaran'],
-              ['D · Ditimbang', ringkasan.d, 'balita unik bulan ini'],
-              ['N · Naik BB', ringkasan.n, 'status terakhir naik'],
-            ].map(([label, value, caption]) => (
+              [
+                'S · Sasaran',
+                ringkasan.s,
+                'balita usia 0-60 bln',
+                'border-[#9fd8d1] bg-[#e6f4f2]',
+                'text-[#063d38]',
+              ],
+              [
+                'K · Punya KMS',
+                ringkasan.k,
+                'dari seluruh sasaran',
+                'border-[#abcaf0] bg-[#e3eefb]',
+                'text-[#15467d]',
+              ],
+              [
+                'D · Ditimbang',
+                ringkasan.d,
+                'balita unik bulan ini',
+                'border-[#f3cb83] bg-[#fef0d5]',
+                'text-[#7a4d00]',
+              ],
+              [
+                'N · Naik BB',
+                ringkasan.n,
+                'status terakhir naik',
+                'border-[#a5dec0] bg-[#dff3e7]',
+                'text-[#145830]',
+              ],
+            ].map(([label, value, caption, cardClass, numClass]) => (
               <div
                 key={label}
-                className="rounded-[16px] border border-[#dde5e3] bg-white p-4"
+                className={`rounded-[16px] border p-4 ${cardClass}`}
               >
-                <p className="text-[13px] font-semibold text-[#5f6f6c]">
+                <p className={`text-[13px] font-semibold ${numClass}`}>
                   {label}
                 </p>
-                <p className="font-display mt-1.5 text-[30px] leading-none font-extrabold text-[#0b6b63]">
+                <p
+                  className={`font-display mt-1.5 text-[30px] leading-none font-extrabold ${numClass}`}
+                >
                   {value}
                 </p>
-                <p className="mt-2 text-[12px] text-[#5f6f6c]">{caption}</p>
+                <p className="mt-2 text-[12px] text-[#2f423f]">{caption}</p>
               </div>
             ))}
           </section>

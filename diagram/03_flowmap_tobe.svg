@@ -34,21 +34,21 @@
 <text x="475.0" y="356.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">4. Input satu layar lalu Simpan</text>
 <text x="475.0" y="373.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">(target median &lt;= 45 detik)</text>
 <rect x="335" y="418" width="280" height="74" rx="8" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
-<text x="475.0" y="442.8" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">5. Sistem hitung Z-score,</text>
+<text x="475.0" y="442.8" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">5. Penapisan awal Z-score 1-SD,</text>
 <text x="475.0" y="459.9" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">N/T, 2T &amp; 4 aturan rujukan</text>
-<text x="475.0" y="477.0" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">otomatis (&lt;= 1 detik, luring)</text>
+<text x="475.0" y="477.0" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">(target &lt;= 1 dtk, bukan diagnosis)</text>
 <rect x="335" y="620" width="280" height="62" rx="8" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
 <text x="475.0" y="647.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">7. Terbitkan tiket rujukan</text>
 <text x="475.0" y="664.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">digital (inisial, tanpa NIK)</text>
 <rect x="335" y="706" width="280" height="64" rx="8" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
-<text x="475.0" y="734.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">8. Bagikan via WhatsApp</text>
-<text x="475.0" y="751.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">atau tampilkan QR luring</text>
+<text x="475.0" y="734.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">8. Bagikan via WA (simulasi)</text>
+<text x="475.0" y="751.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">atau tampilkan QR di perangkat</text>
 <rect x="20" y="620" width="260" height="66" rx="8" fill="#FFFFFF" stroke="#333333" stroke-width="2.0"/>
 <text x="150.0" y="649.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">9. Pulang; terima penyuluhan</text>
 <text x="150.0" y="666.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">gizi (status tetap privat)</text>
 <rect x="335" y="800" width="280" height="68" rx="8" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
-<text x="475.0" y="830.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">10. HP sinkron otomatis saat</text>
-<text x="475.0" y="847.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">sinyal kembali (&lt;= 5 menit)</text>
+<text x="475.0" y="830.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">10. Sinkron otomatis saat online</text>
+<text x="475.0" y="847.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">(target &lt;= 5 menit / 200 data)</text>
 <rect x="685" y="800" width="270" height="68" rx="8" fill="#E6F4EA" stroke="#1E7E34" stroke-width="2.0"/>
 <text x="820.0" y="830.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">11. Terima daftar rujukan</text>
 <text x="820.0" y="847.4" text-anchor="middle" font-size="14" font-weight="normal" font-style="normal" fill="#111">masuk (&lt;= 24 jam pasca-sinkron)</text>

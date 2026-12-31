@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import { buildQrPayload, updateStatusKirimRujukan } from '../db/rujukanRepository.js';
 import { apiRequest, createLocalMeta } from '../services/api.js';
+import { humanizeComparisonText } from '../utils/uiCopy.js';
 
 const STATUS_BADGE = {
   belum: {
@@ -9,11 +10,11 @@ const STATUS_BADGE = {
     className: 'bg-slate-100 text-slate-700 border-slate-200',
   },
   terkirim: {
-    label: 'Terkirim (Mock WA)',
+    label: 'Terkirim (Simulasi WA)',
     className: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   },
   gagal: {
-    label: 'WA Gagal — Gunakan QR',
+    label: 'WA Gagal, Gunakan QR',
     className: 'bg-amber-50 text-amber-800 border-amber-200',
   },
   qr_luring: {
@@ -45,6 +46,17 @@ export default function TiketRujukanModal({
     setFeedback(null);
     setShowQr(true);
   }, [rujukan?.rujukan_id, rujukan?.status_kirim, rujukan?.dikirim_pada]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        onClose?.();
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const qrPayload = useMemo(() => {
     if (!rujukan) return null;
@@ -122,7 +134,7 @@ export default function TiketRujukanModal({
                 success: true,
                 level: 'warning',
                 code: 'REFERRAL_WA_FALLBACK_QR',
-                message: 'Perangkat sedang luring. Tiket tetap aman—tunjukkan QR Code luring ini.',
+                message: 'Perangkat sedang offline. Tiket tetap aman, tunjukkan QR Code di bawah ini.',
                 data: localRes?.data,
               })
             : localRes
@@ -131,14 +143,17 @@ export default function TiketRujukanModal({
       }
 
       // Mode daring: catat simulasi pengiriman ke server
-      const apiRes = await apiRequest(`/api/rujukan/${rujukan.rujukan_id}/share`, {
-        method: 'POST',
-        body: JSON.stringify({
-          metode,
-          telepon_wali: teleponWali || undefined,
-          simulasi_gagal: simulasiGagal,
-        }),
-      });
+      const apiRes = await apiRequest(
+        `/rujukan/${encodeURIComponent(rujukan.rujukan_id)}/share`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            metode,
+            telepon_wali: teleponWali || undefined,
+            simulasi_gagal: simulasiGagal,
+          }),
+        }
+      );
 
       const nextStatus = apiRes?.data?.status_kirim || 'gagal';
       await applyLocalStatus(nextStatus);
@@ -156,7 +171,7 @@ export default function TiketRujukanModal({
           success: false,
           level: 'warning',
           code: 'REFERRAL_WA_FALLBACK_QR',
-          message: 'Pengiriman WhatsApp gagal. Tiket tetap tersimpan—silakan kirim ulang atau tampilkan QR luring.',
+          message: 'Pengiriman WhatsApp belum berhasil. Tiket tetap tersimpan, silakan kirim ulang atau tampilkan QR.',
         })
       );
     } finally {
@@ -176,25 +191,27 @@ export default function TiketRujukanModal({
       aria-modal="true"
       aria-labelledby="tiket-rujukan-title"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-        <div className="flex items-start justify-between gap-3">
+      <div className="w-full max-w-md overflow-hidden rounded-[20px] border border-[#cddcd9] bg-white shadow-xl">
+        <div className="flex items-start justify-between gap-3 bg-[#084f49] px-5 py-4 text-white">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+            <p className="text-[11.5px] font-semibold tracking-wide text-[#cce9e5]">
               Tiket Rujukan Privat (Bebas NIK)
             </p>
             <h2
               id="tiket-rujukan-title"
-              className="mt-1 font-mono text-2xl font-bold tracking-wide text-slate-900"
+              className="mt-1 font-mono text-2xl font-bold tracking-wide text-[#f2a93b]"
             >
               {qrPayload.kode_tiket}
             </h2>
           </div>
           <span
-            className={`rounded-full border px-3 py-1 text-xs font-medium ${badge.className}`}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold ${badge.className}`}
           >
             {badge.label}
           </span>
         </div>
+
+        <div className="p-5">
 
         {/* Ringkasan non-PII */}
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
@@ -217,8 +234,10 @@ export default function TiketRujukanModal({
             </p>
           </div>
           <div className="col-span-2">
-            <p className="text-xs text-slate-500">Alasan Rujukan</p>
-            <p className="font-semibold text-slate-900">{qrPayload.alasan}</p>
+            <p className="text-xs text-[#516360]">Alasan Rujukan</p>
+            <p className="font-semibold text-[#10211f]">
+              {humanizeComparisonText(qrPayload.alasan)}
+            </p>
           </div>
         </div>
 
@@ -264,20 +283,20 @@ export default function TiketRujukanModal({
             type="button"
             disabled={loading}
             onClick={() => handleShare('wa')}
-            className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+            className="min-h-11 w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
           >
             {loading
               ? 'Memproses...'
               : statusKirim === 'gagal' || statusKirim === 'terkirim'
-                ? 'Kirim Ulang (Mock WA)'
-                : 'Kirim Tiket via Mock WA'}
+                ? 'Kirim Ulang WA (Simulasi)'
+                : 'Kirim via WhatsApp (Simulasi)'}
           </button>
 
           <button
             type="button"
             disabled={loading}
             onClick={() => handleShare('qr_luring')}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
           >
             Tampilkan QR Luring
           </button>
@@ -285,10 +304,11 @@ export default function TiketRujukanModal({
           <button
             type="button"
             onClick={onClose}
-            className="mt-1 w-full rounded-xl px-4 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100"
+            className="mt-1 min-h-11 w-full rounded-xl px-4 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100"
           >
             Tutup
           </button>
+        </div>
         </div>
       </div>
     </div>
