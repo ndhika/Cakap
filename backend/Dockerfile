@@ -3,6 +3,7 @@ FROM php:8.3-cli-alpine
 WORKDIR /var/www/html
 
 RUN apk add --no-cache \
+    ca-certificates \
     sqlite \
     sqlite-dev \
     oniguruma-dev \
@@ -19,4 +20,4 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-blocki
 
 EXPOSE 8000
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
