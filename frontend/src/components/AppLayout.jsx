@@ -10,6 +10,7 @@ import iconScaleWhite from '../assets/figma/icon-scale-white.svg';
 import iconShieldInk from '../assets/figma/icon-shield-ink.svg';
 import iconSync from '../assets/figma/icon-sync.svg';
 import iconUsers from '../assets/figma/icon-users.svg';
+import iconWifioff from '../assets/figma/icon-wifioff.svg';
 import {
   checkStandarCacheStatus,
   getStoredUser,
@@ -23,6 +24,7 @@ import {
   syncNow,
 } from '../services/syncWorker.js';
 import AlertBanner from './AlertBanner.jsx';
+import SkdnReminderBanner from './SkdnReminderBanner.jsx';
 import SyncStatusBar from './SyncStatusBar.jsx';
 
 const BIDAN_NAV = [
@@ -311,20 +313,18 @@ export default function AppLayout() {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold ${
-                    isOnline
-                      ? 'bg-[#e3f4ea] text-[#1e7b46]'
-                      : 'bg-[#fdf1d8] text-[#8f5b00]'
-                  }`}
-                >
-                  <span
-                    className={`h-2 w-2 rounded-full ${
-                      isOnline ? 'bg-[#1e7b46]' : 'bg-[#8f5b00]'
-                    }`}
-                  />
-                  {isOnline ? 'DARING' : 'LURING'}
-                </span>
+                {!isOnline && (
+                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] bg-[#fdf1d8] px-3 py-1 text-[13px] font-semibold text-[#8f5b00]">
+                    <img
+                      src={iconWifioff}
+                      alt=""
+                      width="16"
+                      height="16"
+                      className="h-4 w-4 shrink-0"
+                    />
+                    <span>Offline</span>
+                  </span>
+                )}
 
                 <button
                   type="button"
@@ -508,6 +508,13 @@ export default function AppLayout() {
             <AlertBanner
               response={cacheWarning}
               onDismiss={() => setCacheWarning(null)}
+            />
+          )}
+
+          {location.pathname !== '/kader/skdn' && (
+            <SkdnReminderBanner
+              posyanduId={user?.posyandu_id ? Number(user.posyandu_id) : null}
+              isOnline={isOnline}
             />
           )}
 

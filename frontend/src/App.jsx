@@ -19,6 +19,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import DaftarBalitaPage from './pages/DaftarBalitaPage.jsx';
 import PenimbanganPage from './pages/PenimbanganPage';
 import PortalIbuPage from './pages/PortalIbuPage.jsx';
+import RekapSkdnPage from './pages/RekapSkdnPage.jsx';
 import RiwayatKmsPage from './pages/RiwayatKmsPage.jsx';
 import { createLocalMeta } from './services/api.js';
 import {
@@ -362,6 +363,20 @@ function ModulePlaceholderPage({ badge, title, description }) {
   );
 }
 
+function SkdnRouteRedirect() {
+  if (!isAuthenticated()) {
+    return <Navigate to="/login" replace />;
+  }
+  const user = getStoredUser();
+  if (user?.peran === 'bidan') {
+    return <Navigate to="/bidan/skdn" replace />;
+  }
+  if (user?.peran === 'kader') {
+    return <Navigate to="/kader/skdn" replace />;
+  }
+  return <Navigate to="/login" replace />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -369,6 +384,7 @@ export default function App() {
         <Route path="/" element={<RootRedirect />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/ibu" element={<PortalIbuPage />} />
+        <Route path="/skdn" element={<SkdnRouteRedirect />} />
 
         <Route
           path="/kader"
@@ -393,16 +409,7 @@ export default function App() {
               />
             }
           />
-          <Route
-            path="skdn"
-            element={
-              <ModulePlaceholderPage
-                badge="Kader · Pelaporan"
-                title="Rekapitulasi SKDN Bulanan"
-                description="Rekap agregat S, K, D, N dan pengingat batas pelaporan tanggal 25."
-              />
-            }
-          />
+          <Route path="skdn" element={<RekapSkdnPage role="kader" />} />
           <Route path="sinkron" element={<KaderSinkronPage />} />
         </Route>
 
@@ -429,16 +436,7 @@ export default function App() {
           />
           <Route path="kelola" element={<BidanKelolaPage initialTab="kader" />} />
           <Route path="kader" element={<BidanKelolaPage initialTab="kader" />} />
-          <Route
-            path="skdn"
-            element={
-              <ModulePlaceholderPage
-                badge="Bidan Desa · Pelaporan"
-                title="Rekapitulasi SKDN Posyandu Binaan"
-                description="Pemantauan agregat cakupan D/S dan N/D tanpa paparan data pribadi."
-              />
-            }
-          />
+          <Route path="skdn" element={<RekapSkdnPage role="bidan" />} />
           <Route path="audit" element={<BidanKelolaPage initialTab="audit" />} />
         </Route>
 

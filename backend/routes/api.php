@@ -8,6 +8,7 @@ use App\Modules\Auth\Controllers\KaderController;
 use App\Modules\Penimbangan\Controllers\SyncController;
 use App\Modules\Rujukan\Controllers\RujukanController;
 use App\Modules\Rujukan\Controllers\RujukanShareController;
+use App\Modules\Skdn\Controllers\SkdnController;
 use App\Support\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -52,9 +53,10 @@ Route::middleware('auth:sanctum')->group(static function () use ($stubResponse) 
         Route::get('/audit', [AuditController::class, 'index']);
     });
 
-    Route::middleware('role:kader,bidan')->group(static function () use ($stubResponse) {
+    Route::middleware('role:kader,bidan')->group(static function () {
         Route::get('/rujukan', [RujukanController::class, 'index']);
         Route::get('/balita/{id}/riwayat', RiwayatController::class);
-        Route::post('/skdn/export', static fn () => $stubResponse('POST /api/skdn/export'));
+        Route::get('/skdn', [SkdnController::class, 'index']);
+        Route::post('/skdn/export', [SkdnController::class, 'export']);
     });
 });
