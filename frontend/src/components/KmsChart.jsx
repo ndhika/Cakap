@@ -139,6 +139,7 @@ export default function KmsChart({ kurvaBbu = [], riwayat = [], jenisKelamin = '
     () => ({
       responsive: true,
       maintainAspectRatio: false,
+      animation: false,
       layout: {
         padding: {
           right: 84, // ruang untuk label teks eksplisit (+1 SD .. -3 SD (BGM))
